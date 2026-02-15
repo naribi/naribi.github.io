@@ -1,0 +1,1131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Barmajly — برمجلي — Noureddine ARIBI | AI Systems & Security Expert</title>
+    <meta name="description" content="Noureddine ARIBI — AI Systems Engineer, Security Expert, EdTech Architect. Building intelligent solutions from Oran, Algeria.">
+    <meta name="keywords" content="AI developer, security expert, EdTech, Noureddine ARIBI, Algeria, Flutter, machine learning">
+    <meta name="author" content="Noureddine ARIBI">
+
+    <!-- Open Graph -->
+    <meta property="og:title" content="Barmajly — AI Systems & Security Expert">
+    <meta property="og:description" content="Building intelligent systems that solve real-world problems — AI, Security, EdTech, Remote Sensing.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://naribi.github.io">
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <!-- Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <!-- AOS -->
+    <link href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css" rel="stylesheet">
+
+    <style>
+        /* ═══════════════════════════════════════════
+           CSS VARIABLES & RESET
+        ═══════════════════════════════════════════ */
+        :root {
+            --bg-primary: #0a0a0f;
+            --bg-secondary: #111118;
+            --bg-card: #16161f;
+            --bg-card-hover: #1c1c28;
+            --text-primary: #f0f0f5;
+            --text-secondary: #9ca3af;
+            --text-muted: #6b7280;
+            --accent: #818cf8;
+            --accent-hover: #6366f1;
+            --accent-glow: rgba(129, 140, 248, 0.15);
+            --gradient-1: linear-gradient(135deg, #818cf8 0%, #6366f1 50%, #4f46e5 100%);
+            --gradient-2: linear-gradient(135deg, #f97316 0%, #ef4444 100%);
+            --gradient-3: linear-gradient(135deg, #10b981 0%, #059669 100%);
+            --border: #1e1e2e;
+            --radius: 16px;
+            --radius-sm: 10px;
+            --shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+            --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            --font-mono: 'JetBrains Mono', 'Fira Code', monospace;
+        }
+
+        *, *::before, *::after {
+            margin: 0; padding: 0; box-sizing: border-box;
+        }
+
+        html { scroll-behavior: smooth; }
+        body {
+            font-family: var(--font-sans);
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+
+        a { text-decoration: none; color: var(--accent); transition: color 0.3s; }
+        a:hover { color: var(--accent-hover); }
+        img { max-width: 100%; }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* ═══════════════════════════════════════════
+           NAVIGATION
+        ═══════════════════════════════════════════ */
+        .nav {
+            position: fixed;
+            top: 0; left: 0; right: 0;
+            z-index: 1000;
+            padding: 16px 0;
+            backdrop-filter: blur(20px);
+            background: rgba(10, 10, 15, 0.8);
+            border-bottom: 1px solid transparent;
+            transition: all 0.3s;
+        }
+        .nav.scrolled {
+            border-bottom-color: var(--border);
+            padding: 10px 0;
+        }
+        .nav .container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .nav-brand {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--text-primary);
+            letter-spacing: -0.5px;
+        }
+        .nav-brand span { color: var(--accent); }
+        .nav-links { display: flex; gap: 32px; list-style: none; }
+        .nav-links a {
+            color: var(--text-secondary);
+            font-weight: 500;
+            font-size: 0.9rem;
+            transition: color 0.3s;
+            position: relative;
+        }
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -4px; left: 0;
+            width: 0; height: 2px;
+            background: var(--accent);
+            transition: width 0.3s;
+        }
+        .nav-links a:hover { color: var(--text-primary); }
+        .nav-links a:hover::after { width: 100%; }
+        .nav-cta {
+            background: var(--gradient-1);
+            color: white !important;
+            padding: 10px 24px;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        .nav-cta:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(99, 102, 241, 0.4);
+            color: white !important;
+        }
+        .nav-toggle { display: none; background: none; border: none; color: var(--text-primary); font-size: 1.5rem; cursor: pointer; }
+
+        /* ═══════════════════════════════════════════
+           HERO
+        ═══════════════════════════════════════════ */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            position: relative;
+            padding: 120px 0 80px;
+            overflow: hidden;
+        }
+        .hero-bg {
+            position: absolute;
+            inset: 0;
+            background:
+                radial-gradient(ellipse 80% 50% at 50% -20%, rgba(99, 102, 241, 0.15), transparent),
+                radial-gradient(ellipse 60% 40% at 80% 60%, rgba(129, 140, 248, 0.08), transparent);
+        }
+        .hero-grid {
+            position: absolute;
+            inset: 0;
+            background-image:
+                linear-gradient(rgba(129, 140, 248, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(129, 140, 248, 0.03) 1px, transparent 1px);
+            background-size: 60px 60px;
+        }
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 720px;
+        }
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 16px;
+            background: var(--accent-glow);
+            border: 1px solid rgba(129, 140, 248, 0.2);
+            border-radius: 50px;
+            font-size: 0.85rem;
+            color: var(--accent);
+            font-weight: 500;
+            margin-bottom: 24px;
+        }
+        .hero-badge .dot {
+            width: 8px; height: 8px;
+            background: #10b981;
+            border-radius: 50%;
+            animation: pulse-dot 2s infinite;
+        }
+        @keyframes pulse-dot {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.4; }
+        }
+        .hero h1 {
+            font-size: clamp(2.8rem, 6vw, 4.5rem);
+            font-weight: 900;
+            line-height: 1.1;
+            letter-spacing: -2px;
+            margin-bottom: 24px;
+        }
+        .hero h1 .gradient {
+            background: var(--gradient-1);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .hero p {
+            font-size: 1.2rem;
+            color: var(--text-secondary);
+            max-width: 560px;
+            margin-bottom: 40px;
+            line-height: 1.8;
+        }
+        .hero-actions {
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 14px 28px;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            border: none;
+            transition: all 0.3s;
+        }
+        .btn-primary {
+            background: var(--gradient-1);
+            color: white;
+        }
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 32px rgba(99, 102, 241, 0.4);
+            color: white;
+        }
+        .btn-secondary {
+            background: transparent;
+            color: var(--text-primary);
+            border: 1px solid var(--border);
+        }
+        .btn-secondary:hover {
+            background: var(--bg-card);
+            border-color: var(--accent);
+            color: var(--text-primary);
+        }
+        .hero-stats {
+            display: flex;
+            gap: 48px;
+            margin-top: 64px;
+            padding-top: 32px;
+            border-top: 1px solid var(--border);
+        }
+        .hero-stat h3 {
+            font-size: 2rem;
+            font-weight: 800;
+            color: var(--accent);
+        }
+        .hero-stat p {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            margin: 0;
+        }
+        .hero-visual {
+            position: absolute;
+            right: -5%;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 45%;
+            max-width: 550px;
+            opacity: 0.6;
+        }
+        .hero-orb {
+            width: 400px; height: 400px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(99,102,241,0.2) 0%, rgba(99,102,241,0.05) 40%, transparent 70%);
+            filter: blur(40px);
+            animation: float-orb 8s ease-in-out infinite;
+        }
+        @keyframes float-orb {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            33% { transform: translate(30px, -20px) scale(1.05); }
+            66% { transform: translate(-15px, 15px) scale(0.95); }
+        }
+
+        /* ═══════════════════════════════════════════
+           SECTIONS
+        ═══════════════════════════════════════════ */
+        section { padding: 100px 0; }
+        .section-label {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--accent);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 16px;
+        }
+        .section-title {
+            font-size: clamp(2rem, 4vw, 3rem);
+            font-weight: 800;
+            letter-spacing: -1px;
+            margin-bottom: 16px;
+        }
+        .section-desc {
+            font-size: 1.1rem;
+            color: var(--text-secondary);
+            max-width: 600px;
+            margin-bottom: 64px;
+        }
+
+        /* ═══════════════════════════════════════════
+           EXPERTISE CARDS
+        ═══════════════════════════════════════════ */
+        .expertise-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 24px;
+        }
+        .expertise-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 32px;
+            transition: all 0.4s;
+            position: relative;
+            overflow: hidden;
+        }
+        .expertise-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 3px;
+            background: var(--gradient-1);
+            transform: scaleX(0);
+            transition: transform 0.4s;
+        }
+        .expertise-card:hover {
+            border-color: rgba(129, 140, 248, 0.3);
+            transform: translateY(-4px);
+            box-shadow: 0 16px 48px rgba(0, 0, 0, 0.3);
+        }
+        .expertise-card:hover::before { transform: scaleX(1); }
+        .expertise-icon {
+            width: 56px; height: 56px;
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+        }
+        .expertise-icon.ai { background: rgba(99, 102, 241, 0.15); color: #818cf8; }
+        .expertise-icon.security { background: rgba(239, 68, 68, 0.15); color: #f87171; }
+        .expertise-icon.edtech { background: rgba(16, 185, 129, 0.15); color: #34d399; }
+        .expertise-icon.remote { background: rgba(249, 115, 22, 0.15); color: #fb923c; }
+        .expertise-card h3 {
+            font-size: 1.2rem;
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+        .expertise-card p {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+            line-height: 1.7;
+        }
+        .expertise-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 16px;
+        }
+        .expertise-tag {
+            font-size: 0.75rem;
+            padding: 4px 12px;
+            border-radius: 50px;
+            background: rgba(129, 140, 248, 0.1);
+            color: var(--accent);
+            font-weight: 500;
+        }
+
+        /* ═══════════════════════════════════════════
+           PROJECTS
+        ═══════════════════════════════════════════ */
+        .projects-grid {
+            display: grid;
+            gap: 32px;
+        }
+        .project-card {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            overflow: hidden;
+            transition: all 0.4s;
+        }
+        .project-card:hover {
+            border-color: rgba(129, 140, 248, 0.3);
+            transform: translateY(-4px);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        }
+        .project-card:nth-child(even) { direction: rtl; }
+        .project-card:nth-child(even) > * { direction: ltr; }
+        .project-info {
+            padding: 48px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+        .project-label {
+            font-size: 0.8rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 12px;
+        }
+        .project-label.app { color: #818cf8; }
+        .project-label.web { color: #34d399; }
+        .project-label.field { color: #fb923c; }
+        .project-info h3 {
+            font-size: 1.8rem;
+            font-weight: 800;
+            margin-bottom: 16px;
+            letter-spacing: -0.5px;
+        }
+        .project-info p {
+            color: var(--text-secondary);
+            margin-bottom: 24px;
+            line-height: 1.8;
+        }
+        .project-features {
+            list-style: none;
+            margin-bottom: 32px;
+        }
+        .project-features li {
+            padding: 6px 0;
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .project-features li i {
+            color: var(--accent);
+            font-size: 0.8rem;
+        }
+        .project-tech {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 24px;
+        }
+        .project-tech span {
+            font-size: 0.8rem;
+            padding: 6px 14px;
+            border-radius: 50px;
+            background: var(--bg-primary);
+            color: var(--text-secondary);
+            font-weight: 500;
+            border: 1px solid var(--border);
+        }
+        .project-visual {
+            background: var(--bg-secondary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 48px;
+            position: relative;
+            overflow: hidden;
+        }
+        .project-mockup {
+            width: 100%;
+            max-width: 320px;
+            aspect-ratio: 9/16;
+            background: var(--bg-card);
+            border-radius: 24px;
+            border: 2px solid var(--border);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+        }
+        .mockup-header {
+            padding: 16px 20px;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .mockup-icon {
+            width: 36px; height: 36px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.1rem;
+        }
+        .mockup-header-text h4 {
+            font-size: 0.9rem;
+            font-weight: 700;
+        }
+        .mockup-header-text span {
+            font-size: 0.7rem;
+            color: var(--text-muted);
+        }
+        .mockup-body {
+            flex: 1;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        .mockup-stat {
+            background: var(--bg-primary);
+            border-radius: var(--radius-sm);
+            padding: 16px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .mockup-stat-label { font-size: 0.8rem; color: var(--text-muted); }
+        .mockup-stat-value { font-size: 1.3rem; font-weight: 800; }
+        .mockup-stat-value.green { color: #34d399; }
+        .mockup-stat-value.blue { color: #818cf8; }
+        .mockup-stat-value.orange { color: #fb923c; }
+        .mockup-bar {
+            height: 6px;
+            border-radius: 3px;
+            background: var(--bg-primary);
+            overflow: hidden;
+        }
+        .mockup-bar-fill {
+            height: 100%;
+            border-radius: 3px;
+            transition: width 1.5s ease;
+        }
+
+        /* ═══════════════════════════════════════════
+           TECH STACK
+        ═══════════════════════════════════════════ */
+        .tech-categories {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 24px;
+        }
+        .tech-category {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 32px;
+        }
+        .tech-category h3 {
+            font-size: 1rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        .tech-items { display: flex; flex-direction: column; gap: 14px; }
+        .tech-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-weight: 500;
+        }
+        .tech-item img {
+            width: 24px; height: 24px;
+            border-radius: 4px;
+        }
+        .tech-dot {
+            width: 10px; height: 10px;
+            border-radius: 50%;
+            flex-shrink: 0;
+        }
+
+        /* ═══════════════════════════════════════════
+           CONTACT
+        ═══════════════════════════════════════════ */
+        .contact {
+            text-align: center;
+            padding: 120px 0;
+            position: relative;
+        }
+        .contact-bg {
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(ellipse 60% 50% at 50% 100%, rgba(99, 102, 241, 0.1), transparent);
+        }
+        .contact .container { position: relative; z-index: 2; }
+        .contact h2 {
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            font-weight: 900;
+            letter-spacing: -2px;
+            margin-bottom: 16px;
+        }
+        .contact p {
+            color: var(--text-secondary);
+            font-size: 1.15rem;
+            max-width: 500px;
+            margin: 0 auto 48px;
+        }
+        .contact-links {
+            display: flex;
+            justify-content: center;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+        .contact-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 16px 28px;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-sm);
+            color: var(--text-primary);
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+        .contact-link:hover {
+            border-color: var(--accent);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+            color: var(--text-primary);
+        }
+        .contact-link i { font-size: 1.2rem; color: var(--accent); }
+
+        /* ═══════════════════════════════════════════
+           FOOTER
+        ═══════════════════════════════════════════ */
+        .footer {
+            padding: 32px 0;
+            border-top: 1px solid var(--border);
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 0.85rem;
+        }
+        .footer a { color: var(--accent); }
+
+        /* ═══════════════════════════════════════════
+           RESPONSIVE
+        ═══════════════════════════════════════════ */
+        @media (max-width: 768px) {
+            .nav-links { display: none; }
+            .nav-toggle { display: block; }
+            .nav-links.active {
+                display: flex;
+                flex-direction: column;
+                position: absolute;
+                top: 100%; left: 0; right: 0;
+                background: var(--bg-secondary);
+                padding: 24px;
+                border-bottom: 1px solid var(--border);
+                gap: 16px;
+            }
+            .hero-visual { display: none; }
+            .hero-stats { gap: 24px; flex-wrap: wrap; }
+            .project-card {
+                grid-template-columns: 1fr;
+            }
+            .project-card:nth-child(even) { direction: ltr; }
+            .project-visual { min-height: 300px; }
+        }
+
+        /* ═══════════════════════════════════════════
+           ANIMATIONS
+        ═══════════════════════════════════════════ */
+        .fade-up {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .fade-up.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: var(--bg-primary); }
+        ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: var(--accent); }
+    </style>
+</head>
+<body>
+
+    <!-- ════════ NAVIGATION ════════ -->
+    <nav class="nav" id="nav">
+        <div class="container">
+            <a href="#" class="nav-brand">Barmajly<span> برمجلي</span></a>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#expertise">Expertise</a></li>
+                <li><a href="#projects">Projects</a></li>
+                <li><a href="#tech">Tech Stack</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+            <a href="mailto:aribi.noureddine@univ-oran1.dz" class="nav-cta">
+                <i class="bi bi-envelope"></i> Hire Me
+            </a>
+            <button class="nav-toggle" onclick="document.getElementById('navLinks').classList.toggle('active')">
+                <i class="bi bi-list"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- ════════ HERO ════════ -->
+    <section class="hero" id="hero">
+        <div class="hero-bg"></div>
+        <div class="hero-grid"></div>
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-badge">
+                    <span class="dot"></span>
+                    Available for consulting & projects
+                </div>
+                <h1>
+                    Building the<br>
+                    <span class="gradient">Future with AI</span>
+                </h1>
+                <p>
+                    I'm <strong>Noureddine ARIBI</strong> — an AI Systems Engineer, Cybersecurity Expert, 
+                    and EdTech Architect based in Oran, Algeria. I design intelligent solutions 
+                    that transform education, secure data, and analyze the world from space.
+                </p>
+                <div class="hero-actions">
+                    <a href="#projects" class="btn btn-primary">
+                        <i class="bi bi-rocket-takeoff"></i> View Projects
+                    </a>
+                    <a href="#contact" class="btn btn-secondary">
+                        <i class="bi bi-chat-dots"></i> Let's Talk
+                    </a>
+                </div>
+                <div class="hero-stats">
+                    <div class="hero-stat">
+                        <h3>4+</h3>
+                        <p>Domains of Expertise</p>
+                    </div>
+                    <div class="hero-stat">
+                        <h3>3</h3>
+                        <p>Production Apps</p>
+                    </div>
+                    <div class="hero-stat">
+                        <h3>6</h3>
+                        <p>Languages Supported</p>
+                    </div>
+                    <div class="hero-stat">
+                        <h3>∞</h3>
+                        <p>Passion for Innovation</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="hero-visual">
+            <div class="hero-orb"></div>
+        </div>
+    </section>
+
+    <!-- ════════ EXPERTISE ════════ -->
+    <section id="expertise">
+        <div class="container">
+            <div class="section-label"><i class="bi bi-stars"></i> What I Do</div>
+            <h2 class="section-title">Domains of Expertise</h2>
+            <p class="section-desc">
+                Bridging artificial intelligence, cybersecurity, education, and earth observation 
+                to build solutions that matter.
+            </p>
+
+            <div class="expertise-grid">
+                <div class="expertise-card fade-up" data-aos="fade-up" data-aos-delay="0">
+                    <div class="expertise-icon ai"><i class="bi bi-cpu"></i></div>
+                    <h3>AI & Machine Learning</h3>
+                    <p>Building intelligent systems from computer vision (face recognition, object detection) to NLP and predictive analytics.</p>
+                    <div class="expertise-tags">
+                        <span class="expertise-tag">Deep Learning</span>
+                        <span class="expertise-tag">Computer Vision</span>
+                        <span class="expertise-tag">NLP</span>
+                        <span class="expertise-tag">ML Ops</span>
+                    </div>
+                </div>
+                <div class="expertise-card fade-up" data-aos="fade-up" data-aos-delay="100">
+                    <div class="expertise-icon security"><i class="bi bi-shield-lock"></i></div>
+                    <h3>Cybersecurity</h3>
+                    <p>Securing digital ecosystems through audits, penetration testing, AES-256 encryption, and threat detection systems.</p>
+                    <div class="expertise-tags">
+                        <span class="expertise-tag">Pen Testing</span>
+                        <span class="expertise-tag">Encryption</span>
+                        <span class="expertise-tag">Auditing</span>
+                        <span class="expertise-tag">SIEM</span>
+                    </div>
+                </div>
+                <div class="expertise-card fade-up" data-aos="fade-up" data-aos-delay="200">
+                    <div class="expertise-icon edtech"><i class="bi bi-mortarboard"></i></div>
+                    <h3>EdTech Innovation</h3>
+                    <p>Transforming education with intelligent attendance systems, tutoring platforms, and student analytics dashboards.</p>
+                    <div class="expertise-tags">
+                        <span class="expertise-tag">Flutter</span>
+                        <span class="expertise-tag">Firebase</span>
+                        <span class="expertise-tag">Mobile Apps</span>
+                        <span class="expertise-tag">LMS</span>
+                    </div>
+                </div>
+                <div class="expertise-card fade-up" data-aos="fade-up" data-aos-delay="300">
+                    <div class="expertise-icon remote"><i class="bi bi-globe-americas"></i></div>
+                    <h3>Remote Sensing & GIS</h3>
+                    <p>Analyzing the Earth from satellite & UAV imagery using Google Earth Engine, QGIS, and machine learning classifiers.</p>
+                    <div class="expertise-tags">
+                        <span class="expertise-tag">GEE</span>
+                        <span class="expertise-tag">Satellite</span>
+                        <span class="expertise-tag">UAV</span>
+                        <span class="expertise-tag">NDVI</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ════════ PROJECTS ════════ -->
+    <section id="projects" style="background: var(--bg-secondary);">
+        <div class="container">
+            <div class="section-label"><i class="bi bi-rocket-takeoff"></i> Portfolio</div>
+            <h2 class="section-title">Flagship Projects</h2>
+            <p class="section-desc">
+                Production applications deployed and used in real-world environments.
+            </p>
+
+            <div class="projects-grid">
+                <!-- PROJECT 1: PRESENCE PRO -->
+                <div class="project-card fade-up" data-aos="fade-up">
+                    <div class="project-info">
+                        <div class="project-label app">📱 Mobile Application</div>
+                        <h3>Presence Pro</h3>
+                        <p>The most advanced AI-powered university attendance management system. 
+                           Used across Algerian universities with 5 verification modes and real-time analytics.</p>
+                        <ul class="project-features">
+                            <li><i class="bi bi-check-circle-fill"></i> QR Code, NFC, Facial Recognition, GPS, Manual</li>
+                            <li><i class="bi bi-check-circle-fill"></i> Real-time analytics with Excel/PDF exports</li>
+                            <li><i class="bi bi-check-circle-fill"></i> 6 languages — FR, EN, AR, ES, DE, ZH</li>
+                            <li><i class="bi bi-check-circle-fill"></i> Chargily (DZD) + Stripe (EUR) payments</li>
+                            <li><i class="bi bi-check-circle-fill"></i> Google Drive auto-backup</li>
+                            <li><i class="bi bi-check-circle-fill"></i> AES-256 encryption & biometric auth</li>
+                        </ul>
+                        <div class="project-tech">
+                            <span>Flutter</span>
+                            <span>Firebase</span>
+                            <span>TensorFlow Lite</span>
+                            <span>Vercel</span>
+                            <span>Stripe</span>
+                        </div>
+                        <a href="https://github.com/naribi/attendance-pro" class="btn btn-primary" style="width:fit-content;">
+                            <i class="bi bi-github"></i> View on GitHub
+                        </a>
+                    </div>
+                    <div class="project-visual" style="background: linear-gradient(135deg, #1a1b4b 0%, #0d1117 100%);">
+                        <div class="project-mockup">
+                            <div class="mockup-header">
+                                <div class="mockup-icon" style="background: rgba(99,102,241,0.2); color: #818cf8;">
+                                    <i class="bi bi-mortarboard-fill"></i>
+                                </div>
+                                <div class="mockup-header-text">
+                                    <h4>Presence Pro</h4>
+                                    <span>Dashboard</span>
+                                </div>
+                            </div>
+                            <div class="mockup-body">
+                                <div class="mockup-stat">
+                                    <span class="mockup-stat-label">Present Today</span>
+                                    <span class="mockup-stat-value green">94%</span>
+                                </div>
+                                <div class="mockup-stat">
+                                    <span class="mockup-stat-label">Students Tracked</span>
+                                    <span class="mockup-stat-value blue">2,847</span>
+                                </div>
+                                <div class="mockup-stat">
+                                    <span class="mockup-stat-label">Sessions</span>
+                                    <span class="mockup-stat-value orange">156</span>
+                                </div>
+                                <div>
+                                    <div style="font-size:0.75rem;color:var(--text-muted);margin-bottom:8px;">Weekly Attendance</div>
+                                    <div class="mockup-bar"><div class="mockup-bar-fill" style="width:87%;background:var(--gradient-1);"></div></div>
+                                </div>
+                                <div>
+                                    <div style="font-size:0.75rem;color:var(--text-muted);margin-bottom:8px;">Scan Accuracy</div>
+                                    <div class="mockup-bar"><div class="mockup-bar-fill" style="width:96%;background:var(--gradient-3);"></div></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- PROJECT 2: TUTORAT PLATFORM -->
+                <div class="project-card fade-up" data-aos="fade-up">
+                    <div class="project-info">
+                        <div class="project-label web">🌐 Web Platform</div>
+                        <h3>Tutorat Platform</h3>
+                        <p>Official tutoring management system for Université Oran1. Connects tutors 
+                           and freshmen students for personalized academic support and mentoring.</p>
+                        <ul class="project-features">
+                            <li><i class="bi bi-check-circle-fill"></i> Smart tutor-student group matching</li>
+                            <li><i class="bi bi-check-circle-fill"></i> Hybrid scheduling (in-person + video)</li>
+                            <li><i class="bi bi-check-circle-fill"></i> Department-level analytics dashboards</li>
+                            <li><i class="bi bi-check-circle-fill"></i> Regulatory compliance (Décret 09-03)</li>
+                            <li><i class="bi bi-check-circle-fill"></i> Multi-department support (5 faculties)</li>
+                        </ul>
+                        <div class="project-tech">
+                            <span>HTML5</span>
+                            <span>Bootstrap</span>
+                            <span>JavaScript</span>
+                            <span>Firebase</span>
+                        </div>
+                        <div style="display:flex;gap:12px;flex-wrap:wrap;">
+                            <a href="https://naribi.github.io/tutorat-platform/" class="btn btn-primary" style="width:fit-content;">
+                                <i class="bi bi-globe"></i> Live Demo
+                            </a>
+                            <a href="https://github.com/naribi/tutorat-platform" class="btn btn-secondary" style="width:fit-content;">
+                                <i class="bi bi-github"></i> Source
+                            </a>
+                        </div>
+                    </div>
+                    <div class="project-visual" style="background: linear-gradient(135deg, #064e3b 0%, #0d1117 100%);">
+                        <div class="project-mockup" style="aspect-ratio:16/10; max-width: 400px; border-radius: 12px;">
+                            <div class="mockup-header">
+                                <div class="mockup-icon" style="background: rgba(16,185,129,0.2); color: #34d399;">
+                                    <i class="bi bi-people-fill"></i>
+                                </div>
+                                <div class="mockup-header-text">
+                                    <h4>Tutorat Platform</h4>
+                                    <span>Université Oran1</span>
+                                </div>
+                            </div>
+                            <div class="mockup-body">
+                                <div class="mockup-stat">
+                                    <span class="mockup-stat-label">Active Tutors</span>
+                                    <span class="mockup-stat-value green">48</span>
+                                </div>
+                                <div class="mockup-stat">
+                                    <span class="mockup-stat-label">Students Enrolled</span>
+                                    <span class="mockup-stat-value blue">312</span>
+                                </div>
+                                <div>
+                                    <div style="font-size:0.75rem;color:var(--text-muted);margin-bottom:8px;">Success Rate</div>
+                                    <div class="mockup-bar"><div class="mockup-bar-fill" style="width:82%;background:var(--gradient-3);"></div></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- PROJECT 3: SITEGUARD -->
+                <div class="project-card fade-up" data-aos="fade-up">
+                    <div class="project-info">
+                        <div class="project-label field">🏗️ Field Application</div>
+                        <h3>SiteGuard Attendance</h3>
+                        <p>Specialized workforce attendance system for construction sites and field operations. 
+                           GPS geofencing and NFC badge scanning for rugged environments.</p>
+                        <ul class="project-features">
+                            <li><i class="bi bi-check-circle-fill"></i> GPS geofencing — auto check-in/out</li>
+                            <li><i class="bi bi-check-circle-fill"></i> NFC badge scanning for harsh conditions</li>
+                            <li><i class="bi bi-check-circle-fill"></i> Shift management & overtime tracking</li>
+                            <li><i class="bi bi-check-circle-fill"></i> Payroll-ready exportable reports</li>
+                            <li><i class="bi bi-check-circle-fill"></i> Offline-first with cloud sync</li>
+                        </ul>
+                        <div class="project-tech">
+                            <span>Flutter</span>
+                            <span>GPS</span>
+                            <span>NFC</span>
+                            <span>SQLite</span>
+                            <span>Firebase</span>
+                        </div>
+                        <a href="https://github.com/naribi/siteguard-attendance" class="btn btn-primary" style="width:fit-content;">
+                            <i class="bi bi-github"></i> View on GitHub
+                        </a>
+                    </div>
+                    <div class="project-visual" style="background: linear-gradient(135deg, #7c2d12 0%, #0d1117 100%);">
+                        <div class="project-mockup">
+                            <div class="mockup-header">
+                                <div class="mockup-icon" style="background: rgba(249,115,22,0.2); color: #fb923c;">
+                                    <i class="bi bi-building-gear"></i>
+                                </div>
+                                <div class="mockup-header-text">
+                                    <h4>SiteGuard</h4>
+                                    <span>Field Tracker</span>
+                                </div>
+                            </div>
+                            <div class="mockup-body">
+                                <div class="mockup-stat">
+                                    <span class="mockup-stat-label">Workers On-Site</span>
+                                    <span class="mockup-stat-value orange">73</span>
+                                </div>
+                                <div class="mockup-stat">
+                                    <span class="mockup-stat-label">GPS Accuracy</span>
+                                    <span class="mockup-stat-value green">±3m</span>
+                                </div>
+                                <div class="mockup-stat">
+                                    <span class="mockup-stat-label">NFC Scans Today</span>
+                                    <span class="mockup-stat-value blue">218</span>
+                                </div>
+                                <div>
+                                    <div style="font-size:0.75rem;color:var(--text-muted);margin-bottom:8px;">Attendance Rate</div>
+                                    <div class="mockup-bar"><div class="mockup-bar-fill" style="width:91%;background:var(--gradient-2);"></div></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ════════ TECH STACK ════════ -->
+    <section id="tech">
+        <div class="container">
+            <div class="section-label"><i class="bi bi-tools"></i> Technology</div>
+            <h2 class="section-title">Tech Stack</h2>
+            <p class="section-desc">The tools and technologies I use to bring ideas to life.</p>
+
+            <div class="tech-categories">
+                <div class="tech-category fade-up" data-aos="fade-up" data-aos-delay="0">
+                    <h3>Languages</h3>
+                    <div class="tech-items">
+                        <div class="tech-item"><div class="tech-dot" style="background:#3776AB;"></div> Python</div>
+                        <div class="tech-item"><div class="tech-dot" style="background:#0175C2;"></div> Dart/Flutter</div>
+                        <div class="tech-item"><div class="tech-dot" style="background:#F7DF1E;"></div> JavaScript</div>
+                        <div class="tech-item"><div class="tech-dot" style="background:#ED8B00;"></div> Java</div>
+                        <div class="tech-item"><div class="tech-dot" style="background:#00599C;"></div> C/C++</div>
+                        <div class="tech-item"><div class="tech-dot" style="background:#4479A1;"></div> SQL</div>
+                    </div>
+                </div>
+                <div class="tech-category fade-up" data-aos="fade-up" data-aos-delay="100">
+                    <h3>AI & Data</h3>
+                    <div class="tech-items">
+                        <div class="tech-item"><div class="tech-dot" style="background:#FF6F00;"></div> TensorFlow / Keras</div>
+                        <div class="tech-item"><div class="tech-dot" style="background:#EE4C2C;"></div> PyTorch</div>
+                        <div class="tech-item"><div class="tech-dot" style="background:#5C3EE8;"></div> OpenCV</div>
+                        <div class="tech-item"><div class="tech-dot" style="background:#F7931E;"></div> Scikit-learn</div>
+                        <div class="tech-item"><div class="tech-dot" style="background:#150458;"></div> Pandas / NumPy</div>
+                    </div>
+                </div>
+                <div class="tech-category fade-up" data-aos="fade-up" data-aos-delay="200">
+                    <h3>Platforms</h3>
+                    <div class="tech-items">
+                        <div class="tech-item"><div class="tech-dot" style="background:#FFCA28;"></div> Firebase</div>
+                        <div class="tech-item"><div class="tech-dot" style="background:#000;"></div> Vercel</div>
+                        <div class="tech-item"><div class="tech-dot" style="background:#2496ED;"></div> Docker</div>
+                        <div class="tech-item"><div class="tech-dot" style="background:#4285F4;"></div> Google Earth Engine</div>
+                        <div class="tech-item"><div class="tech-dot" style="background:#589632;"></div> QGIS</div>
+                    </div>
+                </div>
+                <div class="tech-category fade-up" data-aos="fade-up" data-aos-delay="300">
+                    <h3>Security & DevOps</h3>
+                    <div class="tech-items">
+                        <div class="tech-item"><div class="tech-dot" style="background:#FCC624;"></div> Linux / Kali</div>
+                        <div class="tech-item"><div class="tech-dot" style="background:#F05032;"></div> Git / GitHub</div>
+                        <div class="tech-item"><div class="tech-dot" style="background:#008CDD;"></div> Stripe / Chargily</div>
+                        <div class="tech-item"><div class="tech-dot" style="background:#FF4500;"></div> Burp Suite</div>
+                        <div class="tech-item"><div class="tech-dot" style="background:#2E77BC;"></div> Wireshark</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ════════ CONTACT ════════ -->
+    <section class="contact" id="contact">
+        <div class="contact-bg"></div>
+        <div class="container">
+            <div class="section-label" style="justify-content:center;"><i class="bi bi-send"></i> Get In Touch</div>
+            <h2>Let's Build<br><span class="gradient">Something Great</span></h2>
+            <p>
+                Whether you need an AI system, a security audit, an EdTech platform, 
+                or geospatial analysis — I'm here to help.
+            </p>
+            <div class="contact-links">
+                <a href="mailto:aribi.noureddine@univ-oran1.dz" class="contact-link">
+                    <i class="bi bi-envelope-fill"></i> aribi.noureddine@univ-oran1.dz
+                </a>
+                <a href="https://www.linkedin.com/in/noureddine-aribi/" class="contact-link" target="_blank">
+                    <i class="bi bi-linkedin"></i> LinkedIn
+                </a>
+                <a href="https://github.com/naribi" class="contact-link" target="_blank">
+                    <i class="bi bi-github"></i> GitHub
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ════════ FOOTER ════════ -->
+    <footer class="footer">
+        <div class="container">
+            <p>© 2025 <a href="#">Barmajly — برمجلي</a> — Noureddine ARIBI. Crafted with 🤖 & ☕ in Oran, Algeria.</p>
+        </div>
+    </footer>
+
+    <!-- AOS -->
+    <script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
+    <script>
+        // AOS
+        AOS.init({ duration: 800, once: true, offset: 50 });
+
+        // Navbar scroll
+        const nav = document.getElementById('nav');
+        window.addEventListener('scroll', () => {
+            nav.classList.toggle('scrolled', window.scrollY > 50);
+        });
+
+        // Smooth scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                document.getElementById('navLinks').classList.remove('active');
+            });
+        });
+
+        // Intersection Observer for fade-up
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, { threshold: 0.1 });
+        document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+    </script>
+</body>
+</html>
