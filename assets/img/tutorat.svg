@@ -1,0 +1,150 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
+  <!-- Icône Tutorat Pro - Design moderne et professionnel -->
+  
+  <defs>
+    <!-- Gradient principal (bleu dégradé moderne) -->
+    <linearGradient id="mainGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#2563eb"/>
+      <stop offset="50%" style="stop-color:#3b82f6"/>
+      <stop offset="100%" style="stop-color:#60a5fa"/>
+    </linearGradient>
+    
+    <!-- Gradient accent (violet premium) -->
+    <linearGradient id="accentGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#8b5cf6"/>
+      <stop offset="100%" style="stop-color:#a78bfa"/>
+    </linearGradient>
+    
+    <!-- Gradient or (excellence académique) -->
+    <linearGradient id="goldGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#fbbf24"/>
+      <stop offset="50%" style="stop-color:#f59e0b"/>
+      <stop offset="100%" style="stop-color:#d97706"/>
+    </linearGradient>
+    
+    <!-- Ombre douce -->
+    <filter id="softShadow">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="15"/>
+      <feOffset dx="0" dy="8" result="offsetblur"/>
+      <feComponentTransfer>
+        <feFuncA type="linear" slope="0.25"/>
+      </feComponentTransfer>
+      <feMerge>
+        <feMergeNode/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    
+    <!-- Brillance -->
+    <radialGradient id="shine">
+      <stop offset="0%" style="stop-color:#ffffff;stop-opacity:0.3"/>
+      <stop offset="100%" style="stop-color:#ffffff;stop-opacity:0"/>
+    </radialGradient>
+  </defs>
+  
+  <!-- Fond avec dégradé circulaire -->
+  <circle cx="512" cy="512" r="512" fill="url(#mainGradient)"/>
+  
+  <!-- Cercles décoratifs en arrière-plan -->
+  <circle cx="200" cy="250" r="120" fill="url(#accentGradient)" opacity="0.15"/>
+  <circle cx="800" cy="750" r="150" fill="url(#accentGradient)" opacity="0.12"/>
+  <circle cx="850" cy="200" r="80" fill="#ffffff" opacity="0.08"/>
+  
+  <!-- Design principal avec ombre -->
+  <g filter="url(#softShadow)">
+    
+    <!-- Livre ouvert stylisé -->
+    <g transform="translate(512, 560)">
+      <!-- Page gauche avec courbe -->
+      <path d="M -200,-120 Q -200,-145 -175,-160 L -30,-160 Q 0,-160 0,-140 L 0,140 Q 0,160 -30,160 L -175,160 Q -200,145 -200,120 Z" 
+            fill="#ffffff" opacity="0.98"/>
+      
+      <!-- Page droite avec courbe -->
+      <path d="M 200,-120 Q 200,-145 175,-160 L 30,-160 Q 0,-160 0,-140 L 0,140 Q 0,160 30,160 L 175,160 Q 200,145 200,120 Z" 
+            fill="#ffffff" opacity="0.98"/>
+      
+      <!-- Reliure centrale subtile -->
+      <rect x="-3" y="-160" width="6" height="320" fill="url(#mainGradient)" opacity="0.2" rx="3"/>
+      
+      <!-- Lignes de texte animées - Page gauche -->
+      <g opacity="0.35">
+        <rect x="-170" y="-115" width="130" height="6" rx="3" fill="url(#mainGradient)"/>
+        <rect x="-170" y="-85" width="110" height="5" rx="2.5" fill="url(#mainGradient)"/>
+        <rect x="-170" y="-60" width="120" height="5" rx="2.5" fill="url(#mainGradient)"/>
+        <rect x="-170" y="-35" width="100" height="5" rx="2.5" fill="url(#mainGradient)"/>
+        <rect x="-170" y="-5" width="125" height="5" rx="2.5" fill="url(#mainGradient)"/>
+        <rect x="-170" y="20" width="105" height="5" rx="2.5" fill="url(#mainGradient)"/>
+        <rect x="-170" y="45" width="115" height="5" rx="2.5" fill="url(#mainGradient)"/>
+      </g>
+      
+      <!-- Lignes de texte animées - Page droite -->
+      <g opacity="0.35">
+        <rect x="40" y="-115" width="130" height="6" rx="3" fill="url(#mainGradient)"/>
+        <rect x="40" y="-85" width="110" height="5" rx="2.5" fill="url(#mainGradient)"/>
+        <rect x="40" y="-60" width="120" height="5" rx="2.5" fill="url(#mainGradient)"/>
+        <rect x="40" y="-35" width="100" height="5" rx="2.5" fill="url(#mainGradient)"/>
+        <rect x="40" y="-5" width="125" height="5" rx="2.5" fill="url(#mainGradient)"/>
+        <rect x="40" y="20" width="105" height="5" rx="2.5" fill="url(#mainGradient)"/>
+        <rect x="40" y="45" width="115" height="5" rx="2.5" fill="url(#mainGradient)"/>
+      </g>
+      
+      <!-- Icône académique subtile au centre du livre -->
+      <circle cx="0" cy="30" r="35" fill="url(#accentGradient)" opacity="0.15"/>
+      <text x="0" y="48" font-family="Arial, sans-serif" font-size="45" font-weight="bold" 
+            fill="url(#accentGradient)" text-anchor="middle" opacity="0.4">T</text>
+    </g>
+    
+    <!-- Graduation Cap (chapeau académique) au-dessus -->
+    <g transform="translate(512, 310)">
+      <!-- Base triangulaire du chapeau -->
+      <polygon points="0,-55 -150,-12 150,-12" fill="url(#goldGradient)" opacity="0.95"/>
+      
+      <!-- Plateau carré du chapeau -->
+      <rect x="-130" y="-12" width="260" height="32" fill="url(#goldGradient)" rx="4"/>
+      
+      <!-- Reflet sur le chapeau -->
+      <polygon points="-80,-50 -40,-20 40,-20 80,-50" fill="#ffffff" opacity="0.2"/>
+      
+      <!-- Pompon (gland) -->
+      <line x1="0" y1="20" x2="0" y2="70" stroke="url(#goldGradient)" stroke-width="5" stroke-linecap="round"/>
+      <circle cx="0" cy="78" r="16" fill="url(#goldGradient)"/>
+      <circle cx="0" cy="78" r="12" fill="#fef3c7" opacity="0.4"/>
+    </g>
+    
+    <!-- Étoiles d'excellence -->
+    <g fill="url(#goldGradient)">
+      <!-- Étoile en haut à droite -->
+      <path d="M 750,260 l 12,25 l 28,4 l -20,20 l 5,28 l -25,-13 l -25,13 l 5,-28 l -20,-20 l 28,-4 z" 
+            opacity="0.85"/>
+      
+      <!-- Petite étoile en haut à gauche -->
+      <path d="M 280,300 l 8,17 l 19,3 l -14,13 l 3,19 l -16,-9 l -16,9 l 3,-19 l -14,-13 l 19,-3 z" 
+            opacity="0.75" transform="scale(0.8)"/>
+      
+      <!-- Petite étoile en bas -->
+      <path d="M 590,730 l 7,14 l 16,2 l -11,11 l 3,16 l -15,-8 l -15,8 l 3,-16 l -11,-11 l 16,-2 z" 
+            opacity="0.7" transform="scale(0.7)"/>
+    </g>
+    
+    <!-- Points lumineux décoratifs -->
+    <circle cx="320" cy="650" r="8" fill="#fbbf24" opacity="0.6"/>
+    <circle cx="700" cy="620" r="6" fill="#fbbf24" opacity="0.5"/>
+    <circle cx="280" cy="480" r="5" fill="#ffffff" opacity="0.7"/>
+    <circle cx="740" cy="450" r="7" fill="#ffffff" opacity="0.6"/>
+  </g>
+  
+  <!-- Effet de brillance en haut à gauche -->
+  <circle cx="350" cy="300" r="120" fill="url(#shine)"/>
+  <circle cx="400" cy="340" r="60" fill="url(#shine)"/>
+  
+  <!-- Badge "PRO" moderne en coin -->
+  <g transform="translate(820, 200)">
+    <circle r="75" fill="url(#accentGradient)" opacity="0.95"/>
+    <circle r="68" fill="none" stroke="#ffffff" stroke-width="2" opacity="0.4"/>
+    <text x="0" y="12" font-family="Arial, sans-serif" font-size="38" font-weight="900" 
+          fill="#ffffff" text-anchor="middle" letter-spacing="1">PRO</text>
+  </g>
+  
+  <!-- Bordure subtile -->
+  <circle cx="512" cy="512" r="505" fill="none" stroke="rgba(255,255,255,0.15)" stroke-width="2"/>
+</svg>
