@@ -11,7 +11,7 @@
     rs1: 'Simplex, duality, sensitivity analysis, graphical method in 2D and 3D',
     rs2: 'Branch & Bound, Gomory cuts, knapsack, assignment with the Hungarian method',
     rs3: 'A projection mode for the lecture hall, with a pointer and larger text',
-    rsLang: 'French, English, Spanish', rsTry: '3 free solutions per method', rsAsk: 'Tell me when it is out',
+    rsLang: 'French, English, Spanish', rsTry: '3 free solutions per method', rsAsk: 'Discover Rational Simplex',
     atClaim: "Roll call, without passing a sheet around.",
     atText: "Open the session, then tick the list or scan the student’s QR card. End of the semester: who was absent, how often, in which group? The answer is already there.",
     at1: 'Programs, subjects, groups and rooms organised on the phone',

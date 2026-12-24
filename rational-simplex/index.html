@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rational Simplex, la recherche opérationnelle en fractions exactes</title>
+<meta name="description" content="Application Android de recherche opérationnelle : simplexe, méthode graphique, dualité, Branch &amp; Bound, sac à dos et méthode hongroise, expliqués pas à pas en fractions exactes.">
+<meta property="og:title" content="Rational Simplex, la recherche opérationnelle pas à pas">
+<meta property="og:description" content="Simplexe, méthode graphique, Branch &amp; Bound, affectation, sac à dos : chaque étape expliquée, en fractions exactes.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://naribi.github.io/rational-simplex/">
+<link rel="canonical" href="https://naribi.github.io/rational-simplex/">
+<meta name="theme-color" content="#dcebf6">
+<link rel="icon" href="assets/img/icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700;800&display=swap">
+<link rel="stylesheet" href="assets/page.css">
+</head>
+<body>
+<a class="skip" href="#methodes" data-t="skip">Aller au contenu</a>
+<header class="top" id="top"><div class="wrap bar">
+  <a class="brand" href="#top"><img src="assets/img/icon.svg" width="42" height="42" alt="">Rational Simplex</a>
+  <nav aria-label="Sections">
+    <a href="#methodes" data-t="navMethods">Méthodes</a>
+    <a href="#film" data-t="navFilm">Vidéo</a>
+    <a href="#questions" data-t="navQuestions">Questions</a>
+  </nav>
+  <div class="lang" role="group" aria-label="Langue, language, idioma">
+    <button type="button" data-lang="fr" aria-pressed="true">FR</button><button type="button" data-lang="en" aria-pressed="false">EN</button><button type="button" data-lang="es" aria-pressed="false">ES</button>
+  </div>
+</div></header>
+
+<div class="hero"><div class="wrap opening">
+  <div class="pitch">
+    <h1 data-t="title">La recherche opérationnelle, en fractions exactes</h1>
+    <p class="lead" data-t="lead">Simplexe, méthode graphique, Branch &amp; Bound, affectation, sac à dos : l’application déroule le calcul étape par étape. Un tiers y reste un tiers, comme sur votre feuille.</p>
+    <p class="actions">
+      <a class="button" data-mail="ask" href="mailto:devhelper.support@gmail.com" data-t="ask">Demander l’application</a>
+      <a class="button light" href="#film" data-t="watch">Voir la vidéo</a>
+    </p>
+    <p class="soon" data-t="soon">Trois résolutions gratuites par méthode. Android, bientôt sur Google Play.</p>
+  </div>
+
+  <figure class="desk">
+    <figcaption><b data-t="desk">Un exercice, trois regards</b><span>max z = 5x₁ + 4x₂ &nbsp; 6x₁ + 4x₂ ≤ 24 &nbsp; x₁ + 2x₂ ≤ 6</span></figcaption>
+    <div class="tile wide">
+      <h2 data-t="d1">Le dernier tableau du simplexe</h2>
+      <table>
+        <thead><tr><th></th><th>x₁</th><th>x₂</th><th data-slack="1">e₁</th><th data-slack="2">e₂</th><th>b</th></tr></thead>
+        <tbody>
+          <tr><th>x₁</th><td>1</td><td>0</td><td><span class="q"><i><b>1</b><b>4</b></i></span></td><td><span class="q">−<i><b>1</b><b>2</b></i></span></td><td class="end">3</td></tr>
+          <tr><th>x₂</th><td>0</td><td>1</td><td><span class="q">−<i><b>1</b><b>8</b></i></span></td><td><span class="q"><i><b>3</b><b>4</b></i></span></td><td class="end"><span class="q"><i><b>3</b><b>2</b></i></span></td></tr>
+          <tr class="last"><th>cⱼ−zⱼ</th><td>0</td><td>0</td><td><span class="q">−<i><b>3</b><b>4</b></i></span></td><td><span class="q">−<i><b>1</b><b>2</b></i></span></td><td class="best">z = 21</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="tile">
+      <h2 data-t="d2">La figure</h2>
+      <svg viewBox="0 0 260 190" role="img" aria-label="x₁ = 3, x₂ = 3/2, z = 21">
+        <path d="M30 165V75L180 120L230 165Z" fill="#cde8f8"/>
+        <path d="M30 75L250 141" stroke="#0b6fae" stroke-width="3"/><path d="M80 30L230 165" stroke="#0f7a63" stroke-width="3"/>
+        <path d="M100 60L240 165" stroke="#c2570c" stroke-width="3" stroke-dasharray="7 6"/>
+        <path d="M30 14V165H255" fill="none" stroke="#10273a" stroke-width="2.5"/>
+        <circle cx="180" cy="120" r="8" fill="#f58a1f" stroke="#fff" stroke-width="3"/>
+        <g font-family="Schibsted Grotesk,Segoe UI,sans-serif" font-weight="700" fill="#10273a"><text x="182" y="92" font-size="17">(3 ; 3/2)</text><text x="240" y="184" font-size="15">x₁</text><text x="6" y="24" font-size="15">x₂</text></g>
+      </svg>
+    </div>
+    <div class="tile">
+      <h2 data-t="d3">L’optimum en entiers</h2>
+      <svg viewBox="0 0 260 190" role="img" aria-label="Branch and Bound : 21, 62/3, 18, 19, 20">
+        <path d="M150 34L85 90M150 34L215 90M85 96L40 154M85 96L135 154" stroke="#8fb3cb" stroke-width="3"/>
+        <g fill="#fff" stroke="#0b6fae" stroke-width="3"><rect x="118" y="12" width="64" height="38" rx="12"/><rect x="50" y="72" width="70" height="42" rx="12"/><rect x="186" y="74" width="58" height="38" rx="12"/><rect x="10" y="146" width="58" height="38" rx="12"/></g>
+        <rect x="106" y="146" width="62" height="38" rx="12" fill="#f58a1f"/>
+        <g font-family="Schibsted Grotesk,Segoe UI,sans-serif" font-weight="700" font-size="18" text-anchor="middle" fill="#10273a"><text x="150" y="37">21</text><text x="85" y="99">62/3</text><text x="215" y="99">18</text><text x="39" y="171">19</text><text x="137" y="171">20</text><g font-size="13" fill="#46607a"><text x="92" y="58">x₂ ≤ 1</text><text x="208" y="58">x₂ ≥ 2</text><text x="36" y="133">x₁ ≤ 3</text><text x="138" y="133">x₁ ≥ 4</text></g></g>
+      </svg>
+    </div>
+  </figure>
+</div></div>
+
+<main>
+  <section class="methods" id="methodes"><div class="wrap">
+    <div class="intro">
+      <h2 data-t="meTitle">Toutes les méthodes du cours, dans la même application</h2>
+      <p class="under" data-t="meText">Chaque écran montre le calcul, puis dit pourquoi on le fait. On avance, on revient en arrière, ou on choisit soi-même le pivot.</p>
+    </div>
+    <div class="tabs" id="tabs" role="tablist" aria-orientation="vertical"></div>
+    <div class="phone" id="phone" role="tabpanel"><img id="shot" width="560" height="1212" alt=""></div>
+    <p class="also" data-t="also">Et aussi : dualité, analyse de sensibilité, coupes de Gomory, sac à dos, exercices guidés et mode projection.</p>
+  </div></section>
+
+  <section class="exact"><div class="wrap">
+    <div>
+      <h2 data-t="exTitle">L’arrondi fait perdre des points</h2>
+      <p data-t="exText">Un tableau après l’autre, les petits écarts s’additionnent et l’on ne retrouve plus son calcul. Ici, tout reste en fractions, du premier tableau au dernier. Un geste suffit pour lire les valeurs en décimales.</p>
+    </div>
+    <div class="sums" role="img" aria-label="0,33 × 3 = 0,99 ; 1/3 × 3 = 1">
+      <p><span>0,33 × 3</span><b class="off">0,99</b></p>
+      <p><span><span class="q"><i><b>1</b><b>3</b></i></span> × 3</span><b>1</b></p>
+    </div>
+  </div></section>
+
+  <section class="film" id="film">
+    <div class="wrap">
+      <h2 data-t="fiTitle">L’application en 78 secondes</h2>
+      <video controls playsinline preload="none" width="1280" height="720" id="movie"></video>
+      <p class="under" data-t="fiText">Filmée dans l’application réelle, sans son, avec des textes à l’écran.</p>
+    </div>
+  </section>
+
+  <section class="class">
+    <div class="wrap">
+      <div>
+        <h2 data-t="clTitle">En amphi, devant tout le monde</h2>
+        <p data-t="clText">Le mode projection agrandit les tableaux et les figures, garde l’écran allumé et ajoute un pointeur. Les touches de volume font avancer et reculer.</p>
+        <p data-t="clText2">Pour équiper un groupe, écrivez-moi : chaque étudiant a son propre accès.</p>
+      </div>
+      <svg viewBox="0 0 560 360" role="img" aria-label="Tableau du simplexe projeté en amphi" id="board"></svg>
+    </div>
+  </section>
+
+  <section class="questions" id="questions">
+    <div class="wrap">
+      <h2 data-t="quTitle">Questions fréquentes</h2>
+      <div>
+        <details open><summary data-t="q1">Comment recevoir l’application ?</summary><p data-t="a1">Elle arrive bientôt sur Google Play. En attendant, écrivez-moi : je vous réponds avec la marche à suivre.</p></details>
+        <details><summary data-t="q6">Est-ce gratuit ?</summary><p data-t="a6">Vous avez trois résolutions gratuites par méthode, sans compte et sans carte. Les exemples restent ouverts. Pour continuer, le prix est affiché dans l’application avant tout achat, et rien ne se renouvelle tout seul.</p></details>
+        <details><summary data-t="q2">Faut-il Internet ?</summary><p data-t="a2">Il en faut pour commencer un essai gratuit et pour activer Pro. Les calculs, eux, se font sur votre téléphone.</p></details>
+        <details><summary data-t="q3">Et si je change de téléphone ?</summary><p data-t="a3">La licence suit votre compte. Retirez l’ancien téléphone depuis l’application, puis connectez-vous sur le nouveau.</p></details>
+        <details><summary data-t="q4">Quelles langues ?</summary><p data-t="a4">Français, anglais et espagnol. La langue se change à tout moment dans l’application.</p></details>
+        <details><summary data-t="q5">Existe-t-il une version iPhone ?</summary><p data-t="a5">Pas encore. L’application fonctionne sur les téléphones et tablettes Android.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <section class="contact">
+    <div class="wrap">
+      <h2 data-t="coTitle">Le prochain exercice, on le fait ensemble ?</h2>
+      <p class="actions"><a class="button light" data-mail="ask" href="mailto:devhelper.support@gmail.com" data-t="ask">Demander l’application</a></p>
+      <p class="mail"><a href="mailto:devhelper.support@gmail.com">devhelper.support@gmail.com</a></p>
+    </div>
+  </section>
+</main>
+
+<footer><div class="wrap">
+  <a class="maker" href="../"><img src="assets/img/barmajli.svg" width="34" height="34" alt="">© 2026 Barmajli <span lang="ar" dir="rtl">برمجلي</span></a>
+  <span class="links"><a id="privacy" href="legal/privacy_fr.html" data-t="privacy">Confidentialité</a><a href="delete-account.html" data-t="erase">Supprimer mon compte</a><a href="../" data-t="others">Mes autres logiciels</a></span>
+</div></footer>
+<script src="assets/page.js"></script>
+</body>
+</html>
