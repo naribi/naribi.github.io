@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 140 140" role="img" aria-label="CPC">
+  <defs>
+    <linearGradient id="markBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#215b48"/>
+      <stop offset="100%" stop-color="#163f36"/>
+    </linearGradient>
+  </defs>
+  <rect x="6" y="6" width="128" height="128" rx="28" ry="28" fill="url(#markBg)"/>
+  <!-- Tableau simplifié -->
+  <rect x="38" y="34" width="64" height="34" rx="2" fill="#fff" opacity=".95"/>
+  <rect x="42" y="38" width="56" height="26" rx="1" fill="#163f36"/>
+  <g stroke="#fff" stroke-width="2.4" stroke-linecap="round" fill="none">
+    <path d="M54,46 Q50,46 50,51 Q50,56 54,56"/>
+    <path d="M64,46 L64,57 M64,46 L70,46 Q73,46 73,49.5 Q73,53 70,53 L64,53"/>
+    <path d="M84,46 Q80,46 80,51 Q80,56 84,56"/>
+  </g>
+  <!-- Table -->
+  <ellipse cx="70" cy="98" rx="38" ry="8" fill="#fff" opacity=".95"/>
+  <!-- Chaises -->
+  <g fill="#fff" opacity=".85">
+    <rect x="34" y="98"  width="8" height="9" rx="1.5"/>
+    <rect x="98" y="98"  width="8" height="9" rx="1.5"/>
+    <rect x="46" y="86"  width="7" height="8" rx="1.5"/>
+    <rect x="87" y="86"  width="7" height="8" rx="1.5"/>
+    <rect x="66" y="80"  width="8" height="7" rx="1.5"/>
+  </g>
+</svg>
