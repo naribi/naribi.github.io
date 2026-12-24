@@ -3,73 +3,63 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Barmajly, les logiciels de Noureddine Aribi</title>
-<meta name="description" content="Rational Simplex, Attendance, CPC Cloud et Tutorat : des logiciels pour les étudiants, les enseignants et l’administration universitaire, développés à Oran par Noureddine Aribi.">
-<meta name="author" content="Noureddine Aribi">
-<meta property="og:title" content="Barmajly, les logiciels de Noureddine Aribi">
-<meta property="og:description" content="Des logiciels pour les étudiants, les enseignants et l’administration universitaire.">
+<title>Barmajli برمجلي, des logiciels pour l’université</title>
+<meta name="description" content="Barmajli veut dire « programme pour moi ». Rational Simplex, Attendance, CPC Cloud et Tutorat : quatre logiciels pour les étudiants, les enseignants et l’administration, faits à Oran.">
+<meta name="author" content="Barmajli">
+<meta property="og:title" content="Barmajli برمجلي, des logiciels pour l’université">
+<meta property="og:description" content="Dites-moi ce qui vous fait perdre du temps.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://naribi.github.io/">
+<meta name="theme-color" content="#dcebf6">
 <link rel="canonical" href="https://naribi.github.io/">
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Kufi+Arabic:wght@600&family=Schibsted+Grotesk:wght@400;500;700;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Kufi+Arabic:wght@700&family=Schibsted+Grotesk:wght@400;500;700;800&display=swap">
 <link rel="stylesheet" href="assets/site.css">
 </head>
 <body>
 <a class="skip" href="#logiciels" data-t="skip">Aller aux logiciels</a>
 
-<div class="hero">
-  <header class="wrap bar">
-    <a class="brand" href="#top" id="top">Barmajly <span lang="ar" dir="rtl">برمجلي</span></a>
+<header class="top" id="top">
+  <div class="wrap bar">
+    <a class="brand" href="#top"><img src="assets/img/barmajli.svg" width="44" height="44" alt="">Barmajli <span lang="ar" dir="rtl">برمجلي</span></a>
     <nav aria-label="Sections">
       <a href="#logiciels" data-t="navSoftware">Logiciels</a>
-      <a href="#licences" data-t="navLicences">Licences</a>
+      <a href="#ensemble" data-t="navTogether">Votre besoin</a>
       <a href="#questions" data-t="navQuestions">Questions</a>
-      <a href="#contact" data-t="navContact">Contact</a>
+      <a href="#contact" data-t="navContact">M’écrire</a>
     </nav>
     <div class="lang" role="group" aria-label="Langue / Language">
       <button type="button" data-lang="fr" aria-pressed="true">FR</button>
       <button type="button" data-lang="en" aria-pressed="false">EN</button>
     </div>
-  </header>
+  </div>
+</header>
 
+<div class="hero">
   <div class="wrap opening">
-    <div>
-      <h1 data-t="title">Des logiciels faits par un enseignant, pour l’université</h1>
-      <p class="lead" data-t="lead">Je m’appelle Noureddine Aribi. J’enseigne à l’Université Oran 1 et je développe des outils pour les étudiants, les enseignants et l’administration.</p>
-      <p class="actions">
-        <a class="button light" href="#logiciels" data-t="seeAll">Voir les logiciels</a>
-        <a class="button line" href="mailto:devhelper.support@gmail.com" data-t="write">M’écrire</a>
-      </p>
+    <div class="words">
+      <h1 data-t="title">Dites-moi ce qui vous fait perdre du temps</h1>
+      <p class="lead" data-t="lead">En arabe, « barmajli » veut dire « programme pour moi ». J’enseigne à l’université, à Oran, et je développe des systèmes d’intelligence artificielle. Voici quatre demandes devenues des logiciels.</p>
+      <p class="ask" id="askLabel" data-t="askLabel">Programme pour moi…</p>
+      <div class="asks" role="group" aria-labelledby="askLabel">
+        <button type="button" data-pick="0" aria-pressed="true" data-t="pick0">un simplexe qui s’explique</button>
+        <button type="button" data-pick="1" aria-pressed="false" data-t="pick1">un appel sans feuille volante</button>
+        <button type="button" data-pick="2" aria-pressed="false" data-t="pick2">un procès-verbal sans allers-retours</button>
+        <button type="button" data-pick="3" aria-pressed="false" data-t="pick3">un tuteur pour les nouveaux</button>
+      </div>
     </div>
-
-    <svg class="solid" viewBox="0 0 640 600" role="group" aria-labelledby="solidTitle">
-      <title id="solidTitle">Quatre logiciels, posés sur les sommets d’un solide</title>
-      <defs>
-        <linearGradient id="f1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#d9effb"/></linearGradient>
-        <linearGradient id="f2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e4f4fd"/><stop offset="1" stop-color="#b4ddf4"/></linearGradient>
-        <linearGradient id="f3" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#cfeafa"/><stop offset="1" stop-color="#8ecbed"/></linearGradient>
-        <linearGradient id="f4" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9bd1ef"/><stop offset="1" stop-color="#4fa6d8"/></linearGradient>
-        <radialGradient id="floor"><stop offset="0" stop-color="#033a60" stop-opacity=".55"/><stop offset="1" stop-color="#033a60" stop-opacity="0"/></radialGradient>
-      </defs>
-      <ellipse cx="335" cy="520" rx="290" ry="56" fill="url(#floor)"/>
-      <path d="M330 92 120 208 292 292Z" fill="url(#f1)"/>
-      <path d="M330 92 292 292 526 200Z" fill="url(#f2)"/>
-      <path d="M120 208 104 392 300 500 292 292Z" fill="url(#f3)"/>
-      <path d="M292 292 300 500 534 384 526 200Z" fill="url(#f4)"/>
-      <path d="M120 208 292 292 526 200M292 292 330 92M292 292 300 500" fill="none" stroke="#fff" stroke-width="3" stroke-linejoin="round" opacity=".9"/>
-      <path d="M104 398 300 506 534 390 526 206 330 98" transform="translate(5 8)" fill="none" stroke="#0b4f7c" stroke-opacity=".28" stroke-width="13" stroke-linejoin="round" stroke-linecap="round"/>
-      <path class="way" pathLength="1" d="M104 392 300 500 534 384 526 200 330 92" fill="none" stroke="#f58a1f" stroke-width="11" stroke-linejoin="round" stroke-linecap="round"/>
-      <circle cx="526" cy="200" r="13" fill="#fff" stroke="#f58a1f" stroke-width="8"/>
-      <g class="tops">
-        <a href="#tutorat"><rect x="62" y="350" width="84" height="84" rx="22"/><image href="assets/img/tutorat.svg" x="68" y="356" width="72" height="72"/><text x="104" y="462">Tutorat</text></a>
-        <a href="#cpc"><rect x="258" y="458" width="84" height="84" rx="22"/><image href="assets/img/cpc.svg" x="262" y="462" width="76" height="76"/><text x="300" y="570">CPC Cloud</text></a>
-        <a href="#attendance"><rect x="492" y="342" width="84" height="84" rx="22"/><image clip-path="inset(0 round 16px)" href="assets/img/attendance.webp" x="498" y="348" width="72" height="72"/><text x="534" y="454">Attendance</text></a>
-        <a href="#rational-simplex"><rect x="280" y="42" width="100" height="100" rx="26"/><image href="assets/img/rational-simplex.svg" x="286" y="48" width="88" height="88"/><text x="330" y="26">Rational Simplex</text></a>
-      </g>
-    </svg>
+    <div class="ba">
+      <img id="screen" src="assets/img/rs-simplexe.webp" width="640" height="1386" alt="">
+      <svg viewBox="0 0 600 600" aria-hidden="true">
+        <defs><linearGradient id="bowl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3fb0e8"/><stop offset="1" stop-color="#0a66a3"/></linearGradient><linearGradient id="dot" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffb04a"/><stop offset="1" stop-color="#ee7410"/></linearGradient></defs>
+        <path d="M52 214V322Q52 430 160 430H440Q548 430 548 322V214" fill="none" stroke="url(#bowl)" stroke-width="72" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M34 214V322Q34 448 160 448" fill="none" stroke="#fff" stroke-opacity=".28" stroke-width="7" stroke-linecap="round"/>
+        <rect x="256" y="496" width="88" height="88" rx="17" transform="rotate(45 300 540)" fill="url(#dot)"/>
+      </svg>
+      <p class="answer" aria-live="polite"><a id="answer" href="#rational-simplex">Rational Simplex</a></p>
+    </div>
   </div>
 </div>
 
@@ -78,8 +68,8 @@
     <div class="wrap">
       <div class="words">
         <h2>Rational Simplex</h2>
-        <p class="claim" data-t="rsClaim">La recherche opérationnelle, une étape à la fois.</p>
-        <p data-t="rsText">L’application résout l’exercice comme au tableau : chaque pivot est montré, justifié et calculé en fractions exactes. L’étudiant avance, revient en arrière, ou choisit lui-même le pivot.</p>
+        <p class="claim" data-t="rsClaim">La recherche opérationnelle, comme au tableau.</p>
+        <p data-t="rsText">Beaucoup d’outils donnent la réponse. Celui-ci montre le chemin : chaque étape est posée, justifiée et calculée en fractions exactes. On retrouve donc ce qu’on a écrit sur sa feuille, ou l’endroit où l’on s’est trompé.</p>
         <ul>
           <li data-t="rs1">Simplexe, dualité, analyse de sensibilité, méthode graphique en 2D et en 3D</li>
           <li data-t="rs2">Branch &amp; Bound, coupes de Gomory, sac à dos, affectation par la méthode hongroise</li>
@@ -103,13 +93,13 @@
   <section class="product attendance" id="attendance">
     <div class="wrap">
       <div class="phones two">
+        <video controls muted playsinline preload="none" poster="assets/img/att-video-fr.webp" width="720" height="1280" data-video="attendance" aria-label="Attendance en 50 secondes"><source src="assets/video/attendance-fr.mp4" type="video/mp4"></video>
         <img src="assets/img/att-appel.webp" width="640" height="1422" alt="Registre d’une séance avec les étudiants présents" loading="lazy">
-        <img src="assets/img/att-carte.webp" width="640" height="1422" alt="Carte de présence d’un étudiant avec son QR" loading="lazy">
       </div>
       <div class="words">
         <h2>Attendance</h2>
-        <p class="claim" data-t="atClaim">L’appel, depuis la liste ou avec le QR de l’étudiant.</p>
-        <p data-t="atText">L’enseignant ouvre sa séance, coche ou scanne, et retrouve les heures de pointage et les statistiques de chaque groupe. L’étudiant présente sa carte QR gratuitement.</p>
+        <p class="claim" data-t="atClaim">L’appel, sans faire tourner de feuille.</p>
+        <p data-t="atText">On ouvre la séance, puis on coche la liste ou on scanne la carte QR de l’étudiant. Fin de semestre : qui a manqué, combien de fois, dans quel groupe ? La réponse est déjà là.</p>
         <ul>
           <li data-t="at1">Formations, matières, groupes et salles organisés sur le téléphone</li>
           <li data-t="at2">Rapports à exporter en CSV, PDF ou Excel</li>
@@ -129,7 +119,7 @@
       <div class="words">
         <h2>CPC Cloud</h2>
         <p class="claim" data-t="cpClaim">Le comité pédagogique, de la convocation au procès-verbal signé.</p>
-        <p data-t="cpText">La réunion est planifiée, les membres convoqués, le procès-verbal rédigé puis validé au même endroit. Le document Word sort à l’en-tête de l’université.</p>
+        <p data-t="cpText">Plus besoin de chercher la bonne version du PV dans ses e-mails. On convoque, on rédige et on valide au même endroit, puis le document Word sort à l’en-tête de l’université.</p>
       </div>
       <div class="side">
         <ul>
@@ -147,8 +137,8 @@
     <div class="wrap">
       <div class="words">
         <h2>Tutorat</h2>
-        <p class="claim" data-t="tuClaim">Un tuteur pour accompagner la première année.</p>
-        <p data-t="tuText">Conçue pour l’Université Oran 1, la plateforme inscrit les étudiants et les tuteurs, organise les séances selon les six missions du tutorat et prépare les rapports d’activité.</p>
+        <p class="claim" data-t="tuClaim">Personne ne devrait découvrir l’université tout seul.</p>
+        <p data-t="tuText">La plateforme met un étudiant de première année en relation avec un tuteur, organise leurs séances et prépare les rapports d’activité. Elle a été conçue pour l’Université Oran 1.</p>
         <ul>
           <li data-t="tu1">Un espace pour l’étudiant, un pour le tuteur, un pour l’administration</li>
           <li data-t="tu2">Rapports mensuels, trimestriels et annuels en PDF</li>
@@ -160,15 +150,15 @@
     </div>
   </section>
 
-  <section class="licences" id="licences">
+  <section class="together" id="ensemble">
     <div class="wrap">
-      <h2 data-t="liTitle">Essayer d’abord, payer ensuite</h2>
-      <ol>
-        <li><h3 data-t="li1t">Essayer</h3><p data-t="li1">Rational Simplex se teste sans compte et sans carte. CPC Cloud et Tutorat s’ouvrent dans le navigateur.</p></li>
-        <li><h3 data-t="li2t">Choisir</h3><p data-t="li2">Le prix est affiché dans l’application avant tout achat. Aucun abonnement ne se renouvelle tout seul dans Rational Simplex.</p></li>
-        <li><h3 data-t="li3t">Activer</h3><p data-t="li3">L’accès s’ouvre après le paiement. Une classe ou un établissement peut aussi recevoir des codes d’activation et une facture.</p></li>
-      </ol>
-      <p class="note" data-t="liNote">Cette page présente les logiciels. Aucun paiement ne s’y fait, et aucune carte n’y est demandée.</p>
+      <h2 data-t="toTitle">Et si votre demande n’est pas dans la liste ?</h2>
+      <div class="notes">
+        <p><b data-t="to1t">Racontez avec vos mots.</b> <span data-t="to1">Une photo de la feuille que vous remplissez chaque semaine, ou votre fichier Excel, suffit pour commencer.</span></p>
+        <p><b data-t="to2t">Je vous dis la vérité.</b> <span data-t="to2">Faisable ou non, en combien de temps, à quel prix. Et si un outil existant fait déjà l’affaire, je vous le dis aussi.</span></p>
+        <p><b data-t="to3t">Vous parlez à celui qui développe.</b> <span data-t="to3">C’est moi qui lis vos messages, et c’est moi qui corrige quand quelque chose ne va pas.</span></p>
+      </div>
+      <p class="actions"><a class="button" href="mailto:devhelper.support@gmail.com?subject=Barmajli" data-t="write">Raconter mon besoin</a></p>
     </div>
   </section>
 
@@ -187,15 +177,15 @@
   <section class="contact" id="contact">
     <div class="wrap">
       <div>
-        <h2 data-t="coTitle">Un besoin dans votre établissement ?</h2>
-        <p data-t="coText">Je réponds aux questions sur ces logiciels, et j’étudie les demandes sur mesure : applications mobiles et web, intelligence artificielle, sécurité, télédétection.</p>
+        <h2 data-t="coTitle">Votre phrase commence par « barmajli… » ?</h2>
+        <p data-t="coText">Écrivez-moi la suite. Applications mobiles et web, intelligence artificielle, sécurité, télédétection : on regarde ensemble ce qui vous aiderait vraiment.</p>
       </div>
       <p class="mail"><a href="mailto:devhelper.support@gmail.com">devhelper.support@gmail.com</a></p>
     </div>
   </section>
 </main>
 
-<footer><div class="wrap"><span>© 2026 Noureddine Aribi, Oran</span><a href="https://github.com/naribi">GitHub</a></div></footer>
+<footer><div class="wrap"><span>© 2026 Barmajli برمجلي, Oran</span><span data-t="job">Développeur de systèmes d’intelligence artificielle</span></div></footer>
 <script src="assets/site.js"></script>
 </body>
 </html>
