@@ -3,7 +3,7 @@
   const EN = {
     skip: 'Skip to the software', navSoftware: 'Software', navQuestions: 'Questions', navContact: "Write to me",
     title: "Tell me what is wasting your time",
-    lead: "In Arabic, “barmajli” means “write a program for me”. I teach at a university in Oran, Algeria, and I build artificial intelligence systems. Here are four requests that became software.",
+    lead: "In Arabic, “barmajly” means “write a program for me”. I teach at a university in Oran, Algeria, and I build artificial intelligence systems. Here are four requests that became software.",
     write: "Tell me about it",
     dtOn: 'Device', dtLang: 'Languages', dtTry: 'Free trial',
     rsClaim: "Operations research, the way you do it at the board.",
@@ -49,7 +49,7 @@
     to3t: "You talk to the person who writes the code.",
     to3: "I read your messages, and I fix things when something goes wrong.",
     job: "Artificial intelligence systems developer",
-    coTitle: "Does your sentence start with “barmajli…”?",
+    coTitle: "Does your sentence start with “barmajly…”?",
     coText: "Write me the rest. Mobile and web apps, artificial intelligence, security, remote sensing: let us see together what would really help.",
   };
   let lang = 'fr';
