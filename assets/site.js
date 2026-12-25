@@ -22,9 +22,10 @@
     cp1: 'Agenda, attendance, approval and signature', cp2: 'Teaching assignments and timetable, with conflict detection',
     cp3: 'In the browser, in French, English and Arabic', cpOpen: 'Open CPC Cloud',
     tuClaim: "Nobody should have to discover university alone.",
-    tuText: "The platform connects a first-year student with a tutor, organises their sessions and prepares the activity reports. It was designed for Université Oran 1.",
-    tu1: 'One space for students, one for tutors, one for administrators', tu2: 'Monthly, quarterly and yearly reports in PDF',
-    tu3: 'In the browser, in French, Arabic and English', tuOpen: 'Open Tutorat',
+    tuText: "The platform connects a first-year student with a tutor, organises their sessions and prepares the activity reports. It adapts to any university, faculty by faculty.",
+    tu1: 'One space for students, one for tutors, one for administrators', tu2: 'Statistics and activity reports worked out from the sessions, ready to save as PDF',
+    tu4: 'Live session: a timer for the tutor and the student, then attendance and a short summary',
+    tu3: 'In the browser, on computer and phone, in French, Arabic and English', tuOpen: 'Open Tutorat',
    
    
    
@@ -63,7 +64,7 @@
     ['rs-simplexe.webp', 640, 1386, 'Rational Simplex', '#rational-simplex'],
     ['att-appel.webp', 640, 1422, 'Attendance', '#attendance'],
     ['cpc-ordre-du-jour.webp', 1280, 720, 'CPC Cloud', '#cpc'],
-    ['tutorat-accueil.webp', 1280, 628, 'Tutorat', '#tutorat'],
+    ['tutorat-seance.webp', 1280, 720, 'Tutorat', '#tutorat'],
   ];
   const picks = [...document.querySelectorAll('[data-pick]')];
   const screen = document.getElementById('screen');
