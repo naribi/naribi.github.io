@@ -91,10 +91,14 @@ dd{font-weight:700}
 .film h3{font-size:clamp(24px,2.6vw,34px);margin-bottom:12px}
 .cpc{background:#f4f6f1}
 .cpc h2,.cpc .claim{color:var(--green)}
-.cpc .button{background:var(--green);color:#fff}
+.cpc .button:not(.light){background:var(--green);color:#fff}
 .cpc .stacked{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);align-items:end;row-gap:44px}
 .cpc .side ul{margin-top:0}
-.cpc .screen{grid-column:1/-1}
+.cpc .show{grid-column:1/-1}
+.show{margin:0;position:relative}
+.play{position:absolute;left:50%;top:calc((100% - 42px)/2);translate:-50% -50%;width:clamp(68px,8vw,104px);aspect-ratio:1;border:5px solid #fff;border-radius:50%;background:var(--way);cursor:pointer;box-shadow:0 18px 34px -12px #0b2c46b3;transition:scale .15s}.play:hover{scale:1.06}
+.play::after{content:"";position:absolute;inset:0;margin:auto;left:9%;width:34%;height:38%;background:#fff;clip-path:polygon(0 0,100% 50%,0 100%)}.show figcaption{margin-top:14px;font-weight:500}
+.show video{aspect-ratio:16/9;background:#f3f3ec}
 .tutorat{background:var(--blue)}
 .phones{display:grid;gap:clamp(10px,1.6vw,22px);align-items:center}
 .phones.three{grid-template-columns:4fr 5fr 4fr}

@@ -19,7 +19,7 @@
       q3: 'What if I change phones?', a3: 'The licence follows your account. Remove the old phone from the app, then sign in on the new one.',
       q4: 'Which languages?', a4: 'French, English and Spanish. You can change the language in the app at any time.',
       q5: 'Is there an iPhone version?', a5: 'Not yet. The app runs on Android phones and tablets.',
-      coTitle: 'Shall we do the next exercise together?', privacy: 'Privacy', erase: 'Delete my account', others: 'My other software', desk: 'One exercise, three views', d1: 'The final simplex tableau', d2: 'The figure', d3: 'The integer optimum', also: 'And also: duality, sensitivity analysis, Gomory cuts, knapsack, guided exercises and projection mode.',
+      coTitle: 'Shall we do the next exercise together?', privacy: 'Privacy', erase: 'Delete my account', others: 'My other software', desk: 'One exercise, solved before your eyes', also: 'And also: duality, sensitivity analysis, Gomory cuts, knapsack, guided exercises and projection mode.',
       clText2: 'To equip a group, write to me: each student gets their own access.', q6: 'Is it free?', a6: 'You have three free solutions per method, without an account or a card. The examples stay open. To go further, the price is shown in the app before any purchase, and nothing renews by itself.',
     },
     es: {
@@ -40,16 +40,15 @@
       q3: '¿Y si cambio de teléfono?', a3: 'La licencia sigue a su cuenta. Retire el teléfono antiguo desde la aplicación y conéctese en el nuevo.',
       q4: '¿Qué idiomas?', a4: 'Español, francés e inglés. El idioma se cambia en cualquier momento en la aplicación.',
       q5: '¿Existe una versión para iPhone?', a5: 'Todavía no. La aplicación funciona en teléfonos y tabletas Android.',
-      coTitle: '¿Hacemos juntos el próximo ejercicio?', privacy: 'Privacidad', erase: 'Eliminar mi cuenta', others: 'Mis otros programas', desk: 'Un ejercicio, tres miradas', d1: 'La última tabla del símplex', d2: 'La figura', d3: 'El óptimo entero', also: 'Y también: dualidad, análisis de sensibilidad, cortes de Gomory, mochila, ejercicios guiados y modo proyección.',
+      coTitle: '¿Hacemos juntos el próximo ejercicio?', privacy: 'Privacidad', erase: 'Eliminar mi cuenta', others: 'Mis otros programas', desk: 'Un ejercicio, resuelto ante sus ojos', also: 'Y también: dualidad, análisis de sensibilidad, cortes de Gomory, mochila, ejercicios guiados y modo proyección.',
       clText2: 'Para equipar a un grupo, escríbame: cada estudiante tiene su propio acceso.', q6: '¿Es gratis?', a6: 'Dispone de tres resoluciones gratuitas por método, sin cuenta ni tarjeta. Los ejemplos siguen abiertos. Para continuar, el precio se muestra en la aplicación antes de cualquier compra, y nada se renueva solo.',
     },
   };
   // Screens of the real app, filmed in each language.
   const SCREENS = [
-    ['graphique_2d', { fr: ['Méthode graphique', 'Les contraintes découpent le plan, puis la droite de l’objectif glisse jusqu’au dernier sommet.'], en: ['Graphical method', 'Constraints cut the plane, then the objective line slides to the last vertex.'], es: ['Método gráfico', 'Las restricciones recortan el plano y la recta objetivo se desliza hasta el último vértice.'] }],
-    ['simplexe', { fr: ['Simplexe', 'Variable entrante, test du ratio, pivot : chaque choix est expliqué.'], en: ['Simplex', 'Entering variable, ratio test, pivot: every choice is explained.'], es: ['Símplex', 'Variable entrante, prueba del cociente, pivote: cada elección se explica.'] }],
     ['synchronise', { fr: ['Le simplexe sur la figure', 'Le tableau et la figure avancent ensemble : un pivot, une arête.'], en: ['The simplex on the graph', 'Tableau and figure move together: one pivot, one edge.'], es: ['El símplex en la figura', 'La tabla y la figura avanzan juntas: un pivote, una arista.'] }],
-    ['graphique_3d', { fr: ['En trois dimensions', 'Le polyèdre tourne sous le doigt, chaque sommet reste lisible.'], en: ['In three dimensions', 'Turn the polyhedron with a finger, every vertex stays readable.'], es: ['En tres dimensiones', 'El poliedro gira con el dedo y cada vértice sigue siendo legible.'] }],
+    ['graphique_3d', { fr: ['Méthode graphique, en 2D et en 3D', 'Les contraintes découpent l’espace une à une. Le polyèdre tourne sous le doigt, chaque sommet reste lisible.'], en: ['Graphical method, in 2D and 3D', 'Constraints cut the space one by one. Turn the polyhedron with a finger, every vertex stays readable.'], es: ['Método gráfico, en 2D y en 3D', 'Las restricciones recortan el espacio una a una. El poliedro gira con el dedo y cada vértice sigue siendo legible.'] }],
+    ['simplexe', { fr: ['Simplexe', 'Variable entrante, test du ratio, pivot : chaque choix est expliqué.'], en: ['Simplex', 'Entering variable, ratio test, pivot: every choice is explained.'], es: ['Símplex', 'Variable entrante, prueba del cociente, pivote: cada elección se explica.'] }],
     ['branch_and_bound', { fr: ['Branch & Bound', 'L’arbre grandit nœud par nœud, jusqu’à la preuve de l’optimum.'], en: ['Branch & Bound', 'The tree grows node by node, until the optimum is proved.'], es: ['Branch & Bound', 'El árbol crece nodo a nodo, hasta probar el óptimo.'] }],
     ['affectation', { fr: ['Méthode hongroise', 'Zéros encadrés, marques et traits, numérotés dans l’ordre du raisonnement.'], en: ['Hungarian method', 'Framed zeros, marks and lines, numbered in the order of the reasoning.'], es: ['Método húngaro', 'Ceros enmarcados, marcas y líneas, numerados en el orden del razonamiento.'] }],
   ];
@@ -65,14 +64,15 @@
 
   function board(lang) {
     const e = lang === 'fr' ? 'e' : 's';
-    const rows = [['', 'cⱼ', '5', '4', '0', '0', ''], ['', '', 'x₁', 'x₂', `${e}₁`, `${e}₂`, 'b'], ['0', `${e}₁`, '6', '4', '1', '0', '24'], ['0', `${e}₂`, '1', '2', '0', '1', '6'], ['', 'cⱼ−zⱼ', '5', '4', '0', '0', 'z = 0']];
-    const X = [66, 124, 200, 266, 332, 398, 474], Y = [62, 104, 150, 196, 246];
+    const sub = (a) => `${a}<tspan dy="6" font-size="15">B</tspan>`;
+    const rows = [['', 'cⱼ', '5', '4', '0', '0', '', ''], [sub('c'), sub('x'), 'x₁ ↓', 'x₂', `${e}₁`, `${e}₂`, 'b', 'θ'], ['0', `${e}₁ ←`, '6', '4', '1', '0', '24', '4'], ['0', `${e}₂`, '1', '2', '0', '1', '6', '6'], ['', 'cⱼ−zⱼ', '5', '4', '0', '0', 'z = 0', '']];
+    const X = [62, 118, 192, 254, 312, 370, 434, 492], Y = [62, 104, 150, 196, 246];
     document.getElementById('board').innerHTML = `
       <rect x="24" y="12" width="512" height="268" rx="16" fill="#fff"/><rect x="24" y="12" width="512" height="268" rx="16" fill="none" stroke="#0b6fae" stroke-width="7"/>
-      <rect x="44" y="126" width="472" height="44" rx="10" fill="#fdeacb"/><rect x="172" y="36" width="56" height="230" rx="10" fill="#cde9e0" opacity=".8"/>
-      <rect x="172" y="126" width="56" height="44" rx="10" fill="#ffb300"/><path d="M44 218H516" stroke="#b9cbd8" stroke-width="2"/>
-      <g font-family="Schibsted Grotesk, Segoe UI, sans-serif" font-size="24" font-weight="700" fill="#10273a" text-anchor="middle">${rows.map((r, i) => r.map((t, j) => `<text x="${X[j]}" y="${Y[i] + 6}">${t}</text>`).join('')).join('')}</g>
-      <circle cx="200" cy="148" r="33" fill="none" stroke="#f58a1f" stroke-width="6"/>
+      <rect x="44" y="126" width="472" height="44" rx="10" fill="#fdeacb"/><rect x="162" y="36" width="60" height="230" rx="10" fill="#cde9e0" opacity=".8"/>
+      <rect x="162" y="126" width="60" height="44" rx="10" fill="#ffb300"/><path d="M44 218H516" stroke="#b9cbd8" stroke-width="2"/>
+      <g font-family="Schibsted Grotesk, Segoe UI, sans-serif" font-size="22" font-weight="700" fill="#10273a" text-anchor="middle">${rows.map((r, i) => r.map((t, j) => `<text x="${X[j]}" y="${Y[i] + 6}">${t}</text>`).join('')).join('')}</g>
+      <circle cx="192" cy="148" r="35" fill="none" stroke="#f58a1f" stroke-width="6"/>
       <g fill="#07466f">${[70, 156, 242, 328, 414, 500].map((x, i) => `<circle cx="${x}" cy="${318 + (i % 2) * 8}" r="19"/><path d="M${x - 38} 372a38 34 0 0 1 76 0Z"/>`).join('')}</g>`;
   }
 
@@ -107,7 +107,7 @@
     for (const e of texts) e.textContent = T[lang]?.[e.dataset.t] ?? FR[e.dataset.t];
     for (const b of buttons) b.setAttribute('aria-pressed', String(b.dataset.lang === lang));
     methods(lang);
-    for (const t of document.querySelectorAll('[data-slack]')) t.textContent = (lang === 'fr' ? 'e' : 's') + (t.dataset.slack === '1' ? '₁' : '₂');
+    setWalkLanguage(lang);
     const movie = document.getElementById('movie');
     movie.poster = `assets/img/film-${lang}.webp`;
     movie.src = `assets/video/rational-simplex-${lang}.mp4`;

@@ -42,40 +42,28 @@
     <p class="soon" data-t="soon">Trois résolutions gratuites par méthode. Android, bientôt sur Google Play.</p>
   </div>
 
-  <figure class="desk">
-    <figcaption><b data-t="desk">Un exercice, trois regards</b><span>max z = 5x₁ + 4x₂ &nbsp; 6x₁ + 4x₂ ≤ 24 &nbsp; x₁ + 2x₂ ≤ 6</span></figcaption>
-    <div class="tile wide">
-      <h2 data-t="d1">Le dernier tableau du simplexe</h2>
-      <table>
-        <thead><tr><th></th><th>x₁</th><th>x₂</th><th data-slack="1">e₁</th><th data-slack="2">e₂</th><th>b</th></tr></thead>
-        <tbody>
-          <tr><th>x₁</th><td>1</td><td>0</td><td><span class="q"><i><b>1</b><b>4</b></i></span></td><td><span class="q">−<i><b>1</b><b>2</b></i></span></td><td class="end">3</td></tr>
-          <tr><th>x₂</th><td>0</td><td>1</td><td><span class="q">−<i><b>1</b><b>8</b></i></span></td><td><span class="q"><i><b>3</b><b>4</b></i></span></td><td class="end"><span class="q"><i><b>3</b><b>2</b></i></span></td></tr>
-          <tr class="last"><th>cⱼ−zⱼ</th><td>0</td><td>0</td><td><span class="q">−<i><b>3</b><b>4</b></i></span></td><td><span class="q">−<i><b>1</b><b>2</b></i></span></td><td class="best">z = 21</td></tr>
-        </tbody>
-      </table>
+  <figure class="solid"><svg id="solid" viewBox="0 -22 600 466" role="img" tabindex="0"></svg></figure>
+
+  <section class="program" aria-labelledby="desk">
+    <h2 id="desk" data-t="desk">Un exercice, résolu sous vos yeux</h2>
+    <div class="lp" role="img" aria-label="max z = 3x₁ + 3x₂ + 4x₃ ; 2x₂ ≤ 10 ; 2x₁ + 2x₃ ≤ 9 ; x₁ + x₂ + 2x₃ ≤ 12 ; x₁, x₂, x₃ ≥ 0">
+      <p class="goal"><span class="n">max&nbsp;z&nbsp;=</span><span class="op"></span><span>3x₁</span><span class="op">+</span><span>3x₂</span><span class="op">+</span><span>4x₃</span></p>
+      <div class="st">
+        <p class="c1"><span class="n">C₁</span><span class="op"></span><span></span><span class="op"></span><span>2x₂</span><span class="op"></span><span></span><span class="op">≤</span><span class="r">10</span></p>
+        <p class="c2"><span class="n">C₂</span><span class="op"></span><span>2x₁</span><span class="op"></span><span></span><span class="op">+</span><span>2x₃</span><span class="op">≤</span><span class="r">9</span></p>
+        <p class="c3"><span class="n">C₃</span><span class="op"></span><span>x₁</span><span class="op">+</span><span>x₂</span><span class="op">+</span><span>2x₃</span><span class="op">≤</span><span class="r">12</span></p>
+        <p class="sign"><span class="n"></span><span class="op"></span><span>x₁,</span><span class="op"></span><span>x₂,</span><span class="op"></span><span>x₃</span><span class="op">≥</span><span class="r">0</span></p>
+      </div>
     </div>
-    <div class="tile">
-      <h2 data-t="d2">La figure</h2>
-      <svg viewBox="0 0 260 190" role="img" aria-label="x₁ = 3, x₂ = 3/2, z = 21">
-        <path d="M30 165V75L180 120L230 165Z" fill="#cde8f8"/>
-        <path d="M30 75L250 141" stroke="#0b6fae" stroke-width="3"/><path d="M80 30L230 165" stroke="#0f7a63" stroke-width="3"/>
-        <path d="M100 60L240 165" stroke="#c2570c" stroke-width="3" stroke-dasharray="7 6"/>
-        <path d="M30 14V165H255" fill="none" stroke="#10273a" stroke-width="2.5"/>
-        <circle cx="180" cy="120" r="8" fill="#f58a1f" stroke="#fff" stroke-width="3"/>
-        <g font-family="Schibsted Grotesk,Segoe UI,sans-serif" font-weight="700" fill="#10273a"><text x="182" y="92" font-size="17">(3 ; 3/2)</text><text x="240" y="184" font-size="15">x₁</text><text x="6" y="24" font-size="15">x₂</text></g>
-      </svg>
+    <div class="tell">
+      <div class="stops"><button type="button" id="back" class="arrow">‹</button><div id="stops"></div><button type="button" id="next" class="arrow">›</button></div>
+      <p><b id="say"></b> <span id="why"></span></p>
     </div>
-    <div class="tile">
-      <h2 data-t="d3">L’optimum en entiers</h2>
-      <svg viewBox="0 0 260 190" role="img" aria-label="Branch and Bound : 21, 62/3, 18, 19, 20">
-        <path d="M150 34L85 90M150 34L215 90M85 96L40 154M85 96L135 154" stroke="#8fb3cb" stroke-width="3"/>
-        <g fill="#fff" stroke="#0b6fae" stroke-width="3"><rect x="118" y="12" width="64" height="38" rx="12"/><rect x="50" y="72" width="70" height="42" rx="12"/><rect x="186" y="74" width="58" height="38" rx="12"/><rect x="10" y="146" width="58" height="38" rx="12"/></g>
-        <rect x="106" y="146" width="62" height="38" rx="12" fill="#f58a1f"/>
-        <g font-family="Schibsted Grotesk,Segoe UI,sans-serif" font-weight="700" font-size="18" text-anchor="middle" fill="#10273a"><text x="150" y="37">21</text><text x="85" y="99">62/3</text><text x="215" y="99">18</text><text x="39" y="171">19</text><text x="137" y="171">20</text><g font-size="13" fill="#46607a"><text x="92" y="58">x₂ ≤ 1</text><text x="208" y="58">x₂ ≥ 2</text><text x="36" y="133">x₁ ≤ 3</text><text x="138" y="133">x₁ ≥ 4</text></g></g>
-      </svg>
-    </div>
-  </figure>
+  </section>
+
+  <section class="sheet">
+    <table id="tableau"></table>
+  </section>
 </div></div>
 
 <main>
@@ -146,6 +134,7 @@
   <a class="maker" href="../"><img src="assets/img/barmajly.svg" width="34" height="34" alt="">© 2026 Barmajly <span lang="ar" dir="rtl">برمجلي</span></a>
   <span class="links"><a id="privacy" href="legal/privacy_fr.html" data-t="privacy">Confidentialité</a><a href="delete-account.html" data-t="erase">Supprimer mon compte</a><a href="../" data-t="others">Mes autres logiciels</a></span>
 </div></footer>
+<script src="assets/walk.js"></script>
 <script src="assets/page.js"></script>
 </body>
 </html>
