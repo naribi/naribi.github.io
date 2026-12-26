@@ -40,7 +40,6 @@
                 <ul class="navbar-nav mx-auto">
                     <li class="nav-item"><a class="nav-link" href="#features" data-i18n="nav_features">Fonctionnalités</a></li>
                     <li class="nav-item"><a class="nav-link" href="#how-it-works" data-i18n="nav_how">Comment ça marche</a></li>
-                    <li class="nav-item"><a class="nav-link" href="#pricing" data-i18n="nav_pricing">Tarifs</a></li>
                 </ul>
                 <div class="nav-actions">
                     <!-- Language Switcher -->
@@ -380,141 +379,6 @@
         </div>
     </section>
 
-    <!-- ==================== PRICING ==================== -->
-    <section class="pricing-section" id="pricing">
-        <div class="container">
-            <div class="section-header text-center" data-aos="fade-up">
-                <span class="section-badge" data-i18n="price_badge">Tarifs</span>
-                <h2 class="section-title" data-i18n="price_title">Simple, transparent, abordable</h2>
-                <p class="section-subtitle" data-i18n="price_subtitle">Commencez gratuitement. Passez à Premium quand vous le souhaitez.</p>
-                
-                <!-- Region Toggle -->
-                <div class="region-toggle mt-4" id="regionToggle">
-                    <button class="region-btn active" data-region="dz" onclick="switchRegion('dz')">
-                        🇩🇿 <span data-i18n="region_dz">Algérie</span>
-                    </button>
-                    <button class="region-btn" data-region="intl" onclick="switchRegion('intl')">
-                        🌍 <span data-i18n="region_intl">International</span>
-                    </button>
-                </div>
-            </div>
-            
-            <div class="row g-4 mt-4 justify-content-center">
-                <!-- Free Plan -->
-                <div class="col-xl-3 col-md-6" data-aos="fade-up" data-aos-delay="0">
-                    <div class="pricing-card">
-                        <div class="pricing-header">
-                            <h3 data-i18n="plan_free">Gratuit</h3>
-                            <div class="pricing-price">
-                                <span class="price-amount">0 DA</span>
-                                <span class="price-period" data-i18n="plan_forever">/ pour toujours</span>
-                            </div>
-                        </div>
-                        <ul class="pricing-features">
-                            <li><i class="bi bi-check-lg"></i> <span data-i18n="pf1">Jusqu'à 3 formations</span></li>
-                            <li><i class="bi bi-check-lg"></i> <span data-i18n="pf2">Scan QR Code illimité</span></li>
-                            <li><i class="bi bi-check-lg"></i> <span data-i18n="pf3">Import/Export Excel</span></li>
-                            <li><i class="bi bi-check-lg"></i> <span data-i18n="pf4">Statistiques de base</span></li>
-                            <li><i class="bi bi-check-lg"></i> <span data-i18n="pf5">6 langues</span></li>
-                            <li class="disabled"><i class="bi bi-x-lg"></i> <span data-i18n="pf6_no">Reconnaissance faciale</span></li>
-                            <li class="disabled"><i class="bi bi-x-lg"></i> <span data-i18n="pf7_no">Mode kiosque</span></li>
-                        </ul>
-                        <a href="#download" class="btn btn-outline-primary w-100" data-i18n="plan_start">Commencer</a>
-                    </div>
-                </div>
-                
-                <!-- 1 Month Plan -->
-                <div class="col-xl-3 col-md-6" data-aos="fade-up" data-aos-delay="100">
-                    <div class="pricing-card">
-                        <div class="pricing-header">
-                            <h3 data-i18n="plan_1month">1 Mois</h3>
-                            <div class="pricing-price">
-                                <span class="price-amount price-dynamic" data-dz="500 DA" data-intl="$4.99">500 DA</span>
-                                <span class="price-period" data-i18n="plan_month">/ mois</span>
-                            </div>
-                        </div>
-                        <ul class="pricing-features">
-                            <li><i class="bi bi-check-lg"></i> <span data-i18n="pp1">Formations illimitées</span></li>
-                            <li><i class="bi bi-check-lg"></i> <span data-i18n="pp2">Toutes les fonctionnalités gratuites</span></li>
-                            <li><i class="bi bi-check-lg"></i> <span data-i18n="pp3">Reconnaissance faciale IA</span></li>
-                            <li><i class="bi bi-check-lg"></i> <span data-i18n="pp4">Mode Kiosque</span></li>
-                            <li><i class="bi bi-check-lg"></i> <span data-i18n="pp5">Géolocalisation avancée</span></li>
-                            <li><i class="bi bi-check-lg"></i> <span data-i18n="pp6">Gamification étudiants</span></li>
-                            <li><i class="bi bi-check-lg"></i> <span data-i18n="pp7">Support prioritaire</span></li>
-                        </ul>
-                        <a href="#download" class="btn btn-outline-primary w-100" data-i18n="plan_try">Essai gratuit 14 jours</a>
-                    </div>
-                </div>
-                
-                <!-- 3 Months Plan — Best Value -->
-                <div class="col-xl-3 col-md-6" data-aos="fade-up" data-aos-delay="200">
-                    <div class="pricing-card premium">
-                        <div class="popular-badge" data-i18n="plan_best_value">Meilleur rapport qualité/prix</div>
-                        <div class="pricing-header">
-                            <h3 data-i18n="plan_3months">3 Mois</h3>
-                            <div class="pricing-price">
-                                <span class="price-amount price-dynamic" data-dz="1 000 DA" data-intl="$9.99">1 000 DA</span>
-                            </div>
-                            <div class="price-per-month">
-                                <span class="price-equiv price-dynamic" data-dz="333 DA/mois" data-intl="$3.33/month">333 DA/mois</span>
-                                <span class="badge bg-success ms-2" data-i18n="plan_save_33">économisez 33%</span>
-                            </div>
-                        </div>
-                        <ul class="pricing-features">
-                            <li><i class="bi bi-check-lg"></i> <span data-i18n="pp1">Formations illimitées</span></li>
-                            <li><i class="bi bi-check-lg"></i> <span data-i18n="pp2">Toutes les fonctionnalités gratuites</span></li>
-                            <li><i class="bi bi-check-lg"></i> <span data-i18n="pp3">Reconnaissance faciale IA</span></li>
-                            <li><i class="bi bi-check-lg"></i> <span data-i18n="pp4">Mode Kiosque</span></li>
-                            <li><i class="bi bi-check-lg"></i> <span data-i18n="pp5">Géolocalisation avancée</span></li>
-                            <li><i class="bi bi-check-lg"></i> <span data-i18n="pp6">Gamification étudiants</span></li>
-                            <li><i class="bi bi-check-lg"></i> <span data-i18n="pp7">Support prioritaire</span></li>
-                        </ul>
-                        <a href="#download" class="btn btn-primary w-100" data-i18n="plan_subscribe">S'abonner</a>
-                    </div>
-                </div>
-                
-                <!-- Academic Year Plan -->
-                <div class="col-xl-3 col-md-6" data-aos="fade-up" data-aos-delay="300">
-                    <div class="pricing-card academic">
-                        <div class="academic-badge" data-i18n="plan_best_saving">Économie maximale</div>
-                        <div class="pricing-header">
-                            <h3 data-i18n="plan_academic">Année Universitaire</h3>
-                            <div class="pricing-price">
-                                <span class="price-amount price-dynamic" data-dz="3 000 DA" data-intl="$24.99">3 000 DA</span>
-                            </div>
-                            <div class="price-per-month">
-                                <span class="price-equiv price-dynamic" data-dz="300 DA/mois" data-intl="$2.50/month">300 DA/mois</span>
-                                <span class="badge bg-success ms-2 saving-dynamic" data-dz="économisez 40%" data-intl="save 50%">économisez 40%</span>
-                            </div>
-                        </div>
-                        <ul class="pricing-features">
-                            <li><i class="bi bi-check-lg"></i> <span data-i18n="pp1">Formations illimitées</span></li>
-                            <li><i class="bi bi-check-lg"></i> <span data-i18n="pp2">Toutes les fonctionnalités gratuites</span></li>
-                            <li><i class="bi bi-check-lg"></i> <span data-i18n="pp3">Reconnaissance faciale IA</span></li>
-                            <li><i class="bi bi-check-lg"></i> <span data-i18n="pp4">Mode Kiosque</span></li>
-                            <li><i class="bi bi-check-lg"></i> <span data-i18n="pp5">Géolocalisation avancée</span></li>
-                            <li><i class="bi bi-check-lg"></i> <span data-i18n="pp6">Gamification étudiants</span></li>
-                            <li><i class="bi bi-check-lg"></i> <span data-i18n="pp7">Support prioritaire</span></li>
-                        </ul>
-                        <a href="#download" class="btn btn-outline-primary w-100" data-i18n="plan_subscribe">S'abonner</a>
-                    </div>
-                </div>
-            </div>
-            
-            <!-- Payment Methods -->
-            <div class="text-center mt-4" data-aos="fade-up">
-                <p class="text-muted payment-info" id="paymentDZ">
-                    <i class="bi bi-credit-card-2-front me-1"></i>
-                    <span data-i18n="payment_chargily">Paiement via Chargily Pay — CIB, Edahabia, BaridiMob acceptés</span>
-                </p>
-                <p class="text-muted payment-info" id="paymentIntl" style="display:none;">
-                    <i class="bi bi-credit-card-2-front me-1"></i>
-                    <span data-i18n="payment_stripe">Paiement via Stripe — Visa, Mastercard, Apple Pay, Google Pay acceptés</span>
-                </p>
-            </div>
-        </div>
-    </section>
-
     <!-- ==================== DOWNLOAD CTA ==================== -->
     <section class="download-section" id="download">
         <div class="container">
@@ -632,7 +496,6 @@
                     <h5 data-i18n="footer_product">Produit</h5>
                     <ul>
                         <li><a href="#features" data-i18n="nav_features">Fonctionnalités</a></li>
-                        <li><a href="#pricing" data-i18n="nav_pricing">Tarifs</a></li>
                         <li><a href="#download" data-i18n="nav_download">Télécharger</a></li>
                         <li><a href="#faq">FAQ</a></li>
                     </ul>
