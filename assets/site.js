@@ -21,7 +21,7 @@
     mo1t: 'At the classroom door', mo1: 'Today’s session is already at the top, with its room and group.',
     mo2t: 'During roll call', mo2: 'A student is close to the absence limit: it says so under the name, in time to talk about it.',
     mo3t: 'Before the exam board', mo3: 'The group’s rate is already worked out, with total attendance and absences.',
-    fiTitle: 'A whole session, on video', fiText: 'From opening the register to the end-of-semester report, with fictional students.',
+    fiTitle: 'The essentials in 25 seconds', fiText: 'From the sheet going round to the exported report: the real screens of the app, with fictional students. No sound.',
     atLang: 'French, English, Arabic', atAsk: 'Request the app',
     cpClaim: 'Teaching committees, from the invitation to the signed minutes.',
     cpText: "No more hunting for the right version of the minutes in your inbox. Invite, write and approve in one place, then export the Word document with the university letterhead.",
@@ -87,41 +87,135 @@
 
   // Roll call: a touched name leaves the paper sheet and shows its row on the real screen.
   const SAY = {
-    fr: { start: 'Faites l’appel : touchez un nom.', here: (n, t) => `${n} : présence notée à ${t}.`, not: (n) => `${n} n’a pas signé : la case reste vide.`, end: 'L’appel est fait. La feuille peut rester au bureau.', all: 'Retirer toute la feuille', again: 'Reprendre la feuille' },
-    en: { start: 'Take the roll: touch a name.', here: (n, t) => `${n}: marked present at ${t}.`, not: (n) => `${n} did not sign: the box stays empty.`, end: 'Roll call done. The sheet can stay in the office.', all: 'Remove the whole sheet', again: 'Bring the sheet back' },
+    fr: { start: 'Touchez un nom : l’application prend la place du papier.', here: (n, t) => `${n} : présence notée à ${t}.`, not: (n) => `${n} n’a pas signé : la case reste vide.`, left: (k) => ` Encore ${k}.`, flag: 'Touchez ici', next: 'Au suivant', end: 'L’appel est fait. La feuille peut rester au bureau.', all: 'Retirer toute la feuille', again: 'Reprendre la feuille' },
+    en: { start: 'Touch a name: the app takes the place of the paper.', left: (k) => ` ${k} to go.`, flag: 'Touch here', next: 'Next one', here: (n, t) => `${n}: marked present at ${t}.`, not: (n) => `${n} did not sign: the box stays empty.`, end: 'Roll call done. The sheet can stay in the office.', all: 'Remove the whole sheet', again: 'Bring the sheet back' },
   };
   const strips = [...document.querySelectorAll('#rollcall .strip')];
   const rows = strips.filter((s) => s.matches('.row'));
   const rollall = document.getElementById('rollall');
   let last = null;
+  const flag = document.getElementById('rollflag');
+  const lit = document.getElementById('rolllit');
+  const calm = matchMedia('(prefers-reduced-motion:reduce)');
   const done = () => rows.every((r) => r.classList.contains('gone'));
   const say = () => {
     const t = SAY[lang];
     document.getElementById('rollsay').textContent = done() ? t.end : !last ? t.start
-      : last.dataset.time ? t.here(last.dataset.name, last.dataset.time) : t.not(last.dataset.name);
+      : (last.dataset.time ? t.here(last.dataset.name, last.dataset.time) : t.not(last.dataset.name)) + t.left(rows.filter((r) => !r.classList.contains('gone')).length);
+    // The sticky flag marks the next name, like the "sign here" tabs on real paper.
+    const next = rows.find((r) => !r.classList.contains('gone'));
+    for (const r of rows) r.classList.toggle('next', r === next);
+    flag.hidden = !next;
+    flag.textContent = last ? t.next : t.flag;
+    if (next) flag.style.top = getComputedStyle(next).top;
     rollall.textContent = done() ? t.again : t.all;
   };
-  for (const row of rows) row.addEventListener('click', () => {
-    last = row;
+  const reveal = (row) => {
     row.classList.add('gone');
+    lit.style.top = `${27.9 + rows.indexOf(row) * 9.39}%`;
+    lit.animate([{ opacity: 1 }, { opacity: 1, offset: .5 }, { opacity: 0 }], calm.matches ? 0 : 1300);
+  };
+  // A drawn hand shows the gesture: it lands on the name, presses and pulls the strip away.
+  const hand = document.getElementById('rollhand');
+  let shown = [];
+  const stop = () => { for (const a of shown) a.cancel(); shown = []; };
+  const mime = (row, then) => {
+    stop();
+    if (calm.matches) return then();
+    hand.style.top = getComputedStyle(row).top;
+    const ease = 'cubic-bezier(.3,.7,.3,1)';
+    const pull = row.animate([{ transform: 'none' }, { transform: 'none', offset: .62, easing: 'ease-in' }, { transform: 'translateX(90px) rotate(2deg)' }], 1700);
+    shown = [pull, hand.animate([
+      { transform: 'translate(70px,90px)', opacity: 0, easing: ease },
+      { transform: 'none', opacity: 1, offset: .36 },
+      { transform: 'none', opacity: 1, offset: .43 },
+      { transform: 'scale(.88)', opacity: 1, offset: .5 },
+      { transform: 'scale(.88)', opacity: 1, offset: .527, easing: 'ease-in' },
+      { transform: 'translate(90px,3px) scale(.88)', opacity: 1, offset: .85 },
+      { transform: 'translate(135px,34px)', opacity: 0 },
+    ], 2000)];
+    pull.onfinish = () => {
+      row.classList.add('held');
+      row.style.transform = 'translateX(90px) rotate(2deg)';
+      row.getBoundingClientRect();
+      row.classList.remove('held');
+      row.style.transform = '';
+      row.style.setProperty('--way-out', 1);
+      then();
+    };
+  };
+  const take = (row) => {
+    stop();
+    last = row;
+    reveal(row);
     if (done()) for (const s of strips) s.classList.add('gone');
     // Keep the keyboard on the list: the touched row is no longer there.
     (rows.find((r) => !r.classList.contains('gone')) ?? rollall).focus({ preventScroll: true });
     say();
-  });
+  };
+  // A name can be touched, or pulled off to either side.
+  for (const row of rows) {
+    let from = null, by = 0;
+    row.addEventListener('pointerdown', (e) => { if (e.button === 0) { from = e.clientX; by = 0; } });
+    row.addEventListener('pointermove', (e) => {
+      if (from === null) return;
+      by = e.clientX - from;
+      if (Math.abs(by) < 7 && !row.classList.contains('held')) return;
+      if (!row.classList.contains('held')) { row.classList.add('held'); row.setPointerCapture(e.pointerId); }
+      row.style.transform = `translateX(${by}px) rotate(${by / 40}deg)`;
+    });
+    const drop = (e) => {
+      if (from === null) return;
+      from = null;
+      if (!row.classList.contains('held')) return;
+      row.classList.remove('held');
+      row.style.transform = '';
+      if (e.type === 'pointerup' && Math.abs(by) > 70) { row.style.setProperty('--way-out', Math.sign(by)); take(row); }
+    };
+    row.addEventListener('pointerup', drop);
+    row.addEventListener('pointercancel', drop);
+    row.addEventListener('click', (e) => {
+      const pulled = e.detail && Math.abs(by) >= 7;
+      by = 0;
+      if (!pulled && !row.classList.contains('gone')) take(row);
+    });
+  }
   rollall.addEventListener('click', () => {
+    stop();
     const away = !done();
     last = null;
-    for (const s of strips) s.classList.toggle('gone', away);
+    for (const s of strips) { s.classList.toggle('gone', away); s.style.removeProperty('--way-out'); }
     say();
   });
   for (const e of document.querySelectorAll('#rollcall [hidden]')) e.hidden = false;
   say();
-  // The first two rows lift by themselves, so the real screen shows without a touch.
-  new IntersectionObserver(([entry], watch) => {
-    if (!entry.isIntersecting) return;
-    watch.disconnect();
-    rows.slice(0, 2).forEach((r, i) => setTimeout(() => { if (!last && !done()) r.classList.add('gone'); }, 500 + i * 450));
+  // The first row lifts by itself, so the real screen shows without a touch. Then, after each
+  // 12 seconds without a touch, one more row lifts to invite the visitor. The last one stays.
+  const lift = () => {
+    const left = rows.filter((r) => !r.classList.contains('gone'));
+    if (left.length < 2) return;
+    mime(left[0], () => {
+      const held = document.activeElement === left[0];
+      reveal(left[0]);
+      if (held) left[1].focus({ preventScroll: true });
+      say();
+    });
+  };
+  let seen = false, wait = 0;
+  const rest = () => {
+    clearTimeout(wait);
+    if (seen && !document.hidden) wait = setTimeout(() => { if (!rows.some((r) => r.matches('.held'))) lift(); rest(); }, 12000);
+  };
+  document.getElementById('rollcall').addEventListener('pointerdown', () => { stop(); rest(); });
+  document.getElementById('rollcall').addEventListener('click', rest);
+  document.addEventListener('visibilitychange', rest);
+  let first = true;
+  new IntersectionObserver(([entry]) => {
+    seen = entry.isIntersecting;
+    rest();
+    if (!seen || !first) return;
+    first = false;
+    setTimeout(() => { if (!last && rows.every((r) => !r.classList.contains('gone'))) lift(); }, 700);
   }, { threshold: .5 }).observe(document.querySelector('.desk'));
 
   // A large play button; the browser's own controls take over once it runs.

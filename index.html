@@ -99,15 +99,18 @@
         </div>
         <div class="desk">
           <img src="assets/img/att-registre.webp" width="1179" height="2556" alt="Attendance : le registre d’une séance, avec les étudiants déjà pointés" loading="lazy">
+          <div class="lit" id="rolllit" hidden></div>
           <div class="paper" hidden>
           <div class="strip head"><em data-t="shTop">Université, département d’informatique</em><strong data-t="shTitle">Feuille de présence</strong><span data-t="shSubject">Algorithmique, TD, groupe G1</span><small><span data-t="shName">Nom et prénom</span><span data-t="shSign">Signature</span></small></div>
-          <button type="button" class="strip row" data-name="Idris Atlas" data-time="08:01"><span>1</span><b>Idris Atlas</b><svg viewBox="0 0 108 36" aria-hidden="true"><path d="M4 24C14 4 20 6 18 22S30 8 36 10 30 30 44 20 58 8 62 18 74 26 96 12"/></svg></button>
-          <button type="button" class="strip row" data-name="Nora Atlas" data-time=""><span>2</span><b>Nora Atlas</b><i></i></button>
-          <button type="button" class="strip row" data-name="Anis Dune" data-time="08:02"><span>3</span><b>Anis Dune</b><svg viewBox="0 0 108 36" aria-hidden="true"><path d="M6 28 20 5 27 28M12 19H34C44 10 46 26 54 18S66 10 70 20C78 28 88 6 102 16M20 33 92 29"/></svg></button>
-          <button type="button" class="strip row" data-name="Sami Dune" data-time="08:03"><span>4</span><b>Sami Dune</b><svg viewBox="0 0 108 36" aria-hidden="true"><path d="M28 8C16 2 8 10 18 16S26 32 8 28M32 22C38 12 44 14 42 24 50 10 54 14 54 24 60 12 66 12 66 22S82 10 102 20"/></svg></button>
-          <button type="button" class="strip row" data-name="Inès Rive" data-time="08:04"><span>5</span><b>Inès Rive</b><svg viewBox="0 0 108 36" aria-hidden="true"><path d="M14 6 10 29M10 29C24 34 30 8 38 10S34 28 46 20 60 10 60 20 76 6 80 15 92 18 98 8M30 4 34 1"/></svg></button>
-          <button type="button" class="strip row" data-name="Lina Rive" data-time="08:05"><span>6</span><b>Lina Rive</b><svg viewBox="0 0 108 36" aria-hidden="true"><path d="M22 4C10 10 6 30 14 29S36 20 42 16 44 28 54 19 62 26 70 17 86 24 104 10M12 33C40 29 66 30 88 32"/></svg></button>
+          <button type="button" class="strip row" data-name="Idris Amrani" data-time="08:01"><span>1</span><b>Idris Amrani</b><svg viewBox="0 0 108 36" aria-hidden="true"><path d="M4 24C14 4 20 6 18 22S30 8 36 10 30 30 44 20 58 8 62 18 74 26 96 12"/></svg></button>
+          <button type="button" class="strip row" data-name="Nora Belkacem" data-time=""><span>2</span><b>Nora Belkacem</b><i></i></button>
+          <button type="button" class="strip row" data-name="Anis Haddad" data-time="08:02"><span>3</span><b>Anis Haddad</b><svg viewBox="0 0 108 36" aria-hidden="true"><path d="M6 28 20 5 27 28M12 19H34C44 10 46 26 54 18S66 10 70 20C78 28 88 6 102 16M20 33 92 29"/></svg></button>
+          <button type="button" class="strip row" data-name="Sami Khelifi" data-time="08:03"><span>4</span><b>Sami Khelifi</b><svg viewBox="0 0 108 36" aria-hidden="true"><path d="M28 8C16 2 8 10 18 16S26 32 8 28M32 22C38 12 44 14 42 24 50 10 54 14 54 24 60 12 66 12 66 22S82 10 102 20"/></svg></button>
+          <button type="button" class="strip row" data-name="Inès Mansouri" data-time="08:04"><span>5</span><b>Inès Mansouri</b><svg viewBox="0 0 108 36" aria-hidden="true"><path d="M14 6 10 29M10 29C24 34 30 8 38 10S34 28 46 20 60 10 60 20 76 6 80 15 92 18 98 8M30 4 34 1"/></svg></button>
+          <button type="button" class="strip row" data-name="Lina Saïdi" data-time="08:05"><span>6</span><b>Lina Saïdi</b><svg viewBox="0 0 108 36" aria-hidden="true"><path d="M22 4C10 10 6 30 14 29S36 20 42 16 44 28 54 19 62 26 70 17 86 24 104 10M12 33C40 29 66 30 88 32"/></svg></button>
           <div class="strip foot"><span data-t="shFoot">Faire passer, merci. Ne pas signer pour un ami !</span></div>
+          <span class="flag" id="rollflag" aria-hidden="true"></span>
+          <svg class="hand" id="rollhand" viewBox="0 0 50 58" aria-hidden="true"><path d="M17 31V8a4 4 0 0 1 8 0v16a4 4 0 0 1 8 1v2a4 4 0 0 1 7 2v3a3.5 3.5 0 0 1 6 2.5V42c0 8-5 13-13 13h-4c-5 0-8-2-11-6L7 37c-2-3.5 2-7.5 5.5-4.5z"/><path d="M25 24v8M33 27v6M40 31v4"/></svg>
           </div>
         </div>
       </div>
@@ -127,15 +130,14 @@
         <p class="actions"><a class="button light" href="mailto:devhelper.support@gmail.com?subject=Attendance" data-t="atAsk">Demander l’application</a></p>
       </div>
     </div>
+    <div class="wrap film" id="attendance-film">
+      <video controls muted playsinline preload="none" poster="assets/img/att-film.webp" width="720" height="1280" data-video="attendance-film" aria-label="Attendance en vidéo"><source src="assets/video/attendance-film-fr.mp4" type="video/mp4"></video>
+      <div><h3 data-t="fiTitle">L’essentiel en 25 secondes</h3><p data-t="fiText">De la feuille qui circule au rapport exporté : les vrais écrans de l’application, avec des étudiants fictifs. Sans son.</p></div>
+    </div>
     <div class="wrap moments">
       <figure><img src="assets/img/att-aujourdhui.webp" width="1180" height="1120" alt="Écran Aujourd’hui : la séance en cours, sa salle et le bouton Continuer l’appel" loading="lazy"><figcaption><b data-t="mo1t">Devant la porte</b> <span data-t="mo1">La séance du jour est déjà en haut, avec la salle et le groupe.</span></figcaption></figure>
       <figure><img src="assets/img/att-absences.webp" width="1180" height="1120" alt="Pendant l’appel : un étudiant a atteint le seuil d’absences, deux autres en sont proches" loading="lazy"><figcaption><b data-t="mo2t">Pendant l’appel</b> <span data-t="mo2">Un étudiant approche du seuil d’absences : c’est écrit sous son nom, à temps pour lui en parler.</span></figcaption></figure>
       <figure><img src="assets/img/att-statistiques.webp" width="1180" height="1120" alt="Statistiques : taux de présence du groupe, total des présences et des absences" loading="lazy"><figcaption><b data-t="mo3t">Avant les délibérations</b> <span data-t="mo3">Le taux du groupe est déjà calculé, avec le total des présences et des absences.</span></figcaption></figure>
-    </div>
-    <!-- Film: add assets/video/attendance-film-fr.mp4 and -en.mp4, then remove "hidden". -->
-    <div class="wrap film" id="attendance-film" hidden>
-      <video controls muted playsinline preload="none" poster="assets/img/att-registre.webp" width="720" height="1280" data-video="attendance-film" aria-label="Attendance en vidéo"><source src="assets/video/attendance-film-fr.mp4" type="video/mp4"></video>
-      <div><h3 data-t="fiTitle">Une séance entière, en vidéo</h3><p data-t="fiText">De l’ouverture du registre au rapport de fin de semestre, avec des étudiants fictifs.</p></div>
     </div>
   </section>
 
