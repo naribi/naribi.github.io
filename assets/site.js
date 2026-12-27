@@ -26,7 +26,7 @@
     cpClaim: 'Teaching committees, from the invitation to the signed minutes.',
     cpText: "No more hunting for the right version of the minutes in your inbox. Invite, write and approve in one place, then export the Word document with the university letterhead.",
     cp1: 'Agenda, attendance, approval and signature', cp2: 'Teaching assignments and timetable, with conflict detection',
-    demo: 'Ask for a presentation', cpSee: 'A whole meeting in 58 seconds, no account needed. Sample data, video in French.', tuSee: 'The tutor, the student, then the administration, in 58 seconds. Sample data, video in French.',
+    demo: 'Ask for a presentation', cpSee: 'From a pile of drafts to the signed minutes, in 64 seconds. Sample data, video in French.', tuSee: 'Follow the amber dot: one student, her group, then the whole university, in 66 seconds. Sample data, video in French.',
     cp3: 'In the browser, in French, English and Arabic', cpOpen: 'Open CPC Cloud',
     tuClaim: "Nobody should have to discover university alone.",
     tuText: "The platform connects a first-year student with a tutor, organises their sessions and prepares the activity reports. It adapts to any university, faculty by faculty.",
