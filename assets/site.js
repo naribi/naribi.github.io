@@ -21,7 +21,7 @@
     mo1t: 'At the classroom door', mo1: 'Today’s session is already at the top, with its room and group.',
     mo2t: 'During roll call', mo2: 'A student is close to the absence limit: it says so under the name, in time to talk about it.',
     mo3t: 'Before the exam board', mo3: 'The group’s rate is already worked out, with total attendance and absences.',
-    fiTitle: 'A signature becomes a logo, in 45 seconds', fiText: 'The last signature leaves the attendance sheet. Its line runs through the real screens of the app, then draws the fingerprint of the logo. Fictional students, with music.',
+    fiTitle: 'The last attendance sheet', fiText: 'It goes round the room one last time. Then a line slips off the page and takes its place, from the first name ticked to the final report. 45 seconds of music, real screens and fictional students.',
     fiCh1: 'Open the class', fiCh2: 'Take the roll', fiCh3: 'Scan the card', fiCh4: 'See absences coming', fiCh5: 'Read the rate', fiCh6: 'Export the report',
     atLang: 'French, English, Arabic', atAsk: 'Request the app',
     cpClaim: 'Teaching committees, from the invitation to the signed minutes.',
