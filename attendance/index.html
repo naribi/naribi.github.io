@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Attendance en vidéo</title>
+<meta name="description" content="L’appel, sans faire tourner de feuille : le film d’Attendance, en moins d’une minute.">
+<meta name="theme-color" content="#103D40">
+<meta property="og:title" content="Attendance en vidéo">
+<meta property="og:type" content="video.other">
+<meta property="og:image" content="https://naribi.github.io/attendance/film-fr.webp">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<!-- L'application ouvre cette adresse : https://naribi.github.io/attendance/?lang=fr|en|ar. Ne pas la déplacer. -->
+<style>
+:root{--ground:#103D40;--band:#17494B;--cream:#F8F5E9;--mint:#9ACFBC;--amber:#F3BA62}
+*{box-sizing:border-box;margin:0}
+body{min-height:100svh;background:var(--ground);color:var(--cream);font:500 17px/1.5 Cairo,"Segoe UI",Roboto,"Noto Sans Arabic",Tahoma,sans-serif;display:flex;flex-direction:column;align-items:center;gap:18px;padding:max(14px,env(safe-area-inset-top)) 16px max(24px,env(safe-area-inset-bottom))}
+header,main{width:100%;max-width:440px}
+header{display:flex;align-items:center;gap:10px}
+header img{width:36px;height:36px;border-radius:9px}
+header strong{font-size:20px;font-weight:700;margin-inline-end:auto}
+.langs{display:flex;gap:2px}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;min-height:44px;border-radius:12px}
+.langs button{padding:0 10px;color:var(--mint)}
+.langs button[aria-pressed=true]{color:var(--ground);background:var(--mint);font-weight:700}
+:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+main{display:grid;gap:16px}
+.film{position:relative;border-radius:24px;overflow:hidden;background:var(--band);aspect-ratio:9/16;max-height:calc(100svh - 170px);margin-inline:auto;max-width:100%}
+video{display:block;width:100%;height:100%;object-fit:cover}
+.start{position:absolute;inset:0;width:100%;height:100%;border-radius:0;display:grid;place-items:end center;padding-bottom:26px;background:linear-gradient(transparent 55%,rgba(8,30,32,.72))}
+.start span{display:flex;align-items:center;gap:12px;background:var(--amber);color:#1b2a22;font-weight:700;font-size:19px;padding:12px 24px;border-radius:999px}
+.start svg{width:20px;height:20px}
+[dir=rtl] .start svg{transform:scaleX(1)}
+.parts{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin-inline:-16px;padding-inline:16px}
+.parts button{flex:none;padding:0 16px;background:var(--band)}
+.parts button[aria-current=true]{background:var(--cream);color:var(--ground);font-weight:700}
+p{color:var(--mint)}
+a{color:var(--cream);text-underline-offset:4px}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<header><img src="icon.svg" alt=""><strong>Attendance</strong><div class="langs" role="group" aria-label="Langue, language, اللغة"><button type="button" data-lang="fr" lang="fr" aria-label="Français">FR</button><button type="button" data-lang="en" lang="en" aria-label="English">EN</button><button type="button" data-lang="ar" lang="ar" aria-label="العربية">ع</button></div></header>
+<main>
+  <div class="film"><video id="film" playsinline preload="metadata" width="720" height="1280"></video><button type="button" class="start" id="start"><span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 2.5v15l13-7.5z" fill="currentColor"/></svg><b data-t="start"></b></span></button></div>
+  <div class="parts" id="parts"></div>
+  <p data-t="note"></p>
+</main>
+<script>
+const TEXT = {
+  fr: {title: 'Attendance en vidéo', start: 'Lancer le film', note: 'Vrais écrans de l’application, étudiants fictifs. Dans l’application, la Démo guidée montre chaque écran, même sans Internet.', parts: ['La feuille', 'La séance', 'L’appel', 'La carte QR', 'Les absences', 'Le taux', 'Le rapport', 'Les langues']},
+  en: {title: 'Attendance on video', start: 'Play the film', note: 'Real screens from the app, fictional students. In the app, the guided demo shows every screen, even without Internet.', parts: ['The sheet', 'The class', 'Roll call', 'QR card', 'Absences', 'The rate', 'The report', 'Languages']},
+  ar: {title: 'Attendance بالفيديو', start: 'تشغيل الفيلم', note: 'شاشات حقيقية من التطبيق وطلبة وهميون. في التطبيق، تعرض الجولة التجريبية كل شاشة حتى دون إنترنت.', parts: ['الورقة', 'الحصة', 'النداء', 'بطاقة QR', 'الغيابات', 'النسبة', 'التقرير', 'اللغات']},
+};
+const STARTS = [0, 5.5, 9.9, 15.9, 20.7, 25, 29.6, 34.4];
+const film = document.getElementById('film'), start = document.getElementById('start'), parts = document.getElementById('parts');
+const wanted = new URLSearchParams(location.search).get('lang') || navigator.language.slice(0, 2);
+let lang;
+function show(next) {
+  lang = TEXT[next] ? next : 'en';
+  const text = TEXT[lang], at = film.currentTime, playing = !film.paused;
+  Object.assign(document.documentElement, {lang, dir: lang === 'ar' ? 'rtl' : 'ltr'});
+  document.title = text.title;
+  for (const e of document.querySelectorAll('[data-t]')) e.textContent = text[e.dataset.t];
+  for (const b of document.querySelectorAll('[data-lang]')) b.setAttribute('aria-pressed', b.dataset.lang === lang);
+  parts.replaceChildren(...text.parts.map((name, i) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = name; b.onclick = () => { film.currentTime = STARTS[i]; play(); }; return b; }));
+  // Changer de langue garde l'instant du film.
+  film.poster = `film-${lang}.webp`; film.src = `film-${lang}.mp4`; film.setAttribute('aria-label', text.title);
+  if (at) film.currentTime = at;
+  if (playing) play(); else mark();
+}
+function play() { start.hidden = true; film.controls = true; film.play().catch(() => { start.hidden = false; film.controls = false; }); }
+function mark() {
+  if (start.hidden === false) return;
+  const now = STARTS.findLastIndex((t) => film.currentTime >= t - .3);
+  [...parts.children].forEach((b, i) => { if ((b.getAttribute('aria-current') === 'true') !== (i === now)) { b.setAttribute('aria-current', i === now); if (i === now) parts.scrollTo({left: b.offsetLeft - parts.clientWidth / 2 + b.offsetWidth / 2, behavior: 'smooth'}); } });
+}
+start.onclick = play; film.ontimeupdate = mark;
+film.onended = () => { film.controls = false; start.hidden = false; };
+for (const b of document.querySelectorAll('[data-lang]')) b.onclick = () => { show(b.dataset.lang); history.replaceState(null, '', `?lang=${lang}`); };
+show(wanted);
+</script>
+</body>
+</html>
