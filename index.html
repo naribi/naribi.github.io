@@ -90,7 +90,36 @@
   </section>
 
   <section class="product attendance" id="attendance">
-    <div class="wrap">
+    <div class="wrap film" id="attendance-film">
+      <figure>
+        <video controls playsinline preload="none" poster="assets/img/att-film.webp" width="720" height="1280" data-video="attendance/film" aria-label="Attendance en vidéo"><source src="attendance/film-fr.mp4" type="video/mp4"></video>
+        <button type="button" class="play" aria-label="Attendance" hidden></button>
+      </figure>
+      <div class="words">
+        <h2>Attendance</h2>
+        <p class="claim" data-t="atClaim">L’appel, sans faire tourner de feuille.</p>
+        <p data-t="atText">On ouvre la séance, puis on coche la liste ou on scanne la carte QR de l’étudiant. Fin de semestre : qui a manqué, combien de fois, dans quel groupe ? La réponse est déjà là.</p>
+        <ul>
+          <li data-t="at1">Formations, matières, groupes et salles organisés sur le téléphone</li>
+          <li data-t="at2">Rapports à exporter en CSV, PDF ou Excel</li>
+          <li data-t="at3">Offre Premium facultative, réservée aux enseignants</li>
+        </ul>
+        <dl>
+          <div><dt data-t="dtOn">Appareil</dt><dd>Android</dd></div>
+          <div><dt data-t="dtLang">Langues</dt><dd data-t="atLang">français, anglais, arabe</dd></div>
+        </dl>
+        <p class="actions"><a class="button light" href="mailto:devhelper.support@gmail.com?subject=Attendance" data-t="atAsk">Demander l’application</a><a href="attendance/?lang=ar" lang="ar" dir="rtl">شاهد الفيلم بالعربية</a></p>
+      </div>
+      <ol class="chapters" hidden>
+        <li><button type="button" data-at="5.5"><time>0:05</time> <span data-t="fiCh1">Ouvrir la séance</span></button></li>
+        <li><button type="button" data-at="9.9"><time>0:10</time> <span data-t="fiCh2">Faire l’appel</span></button></li>
+        <li><button type="button" data-at="15.9"><time>0:16</time> <span data-t="fiCh3">Scanner la carte</span></button></li>
+        <li><button type="button" data-at="20.7"><time>0:21</time> <span data-t="fiCh4">Voir venir les absences</span></button></li>
+        <li><button type="button" data-at="25"><time>0:25</time> <span data-t="fiCh5">Lire le taux</span></button></li>
+        <li><button type="button" data-at="29.6"><time>0:30</time> <span data-t="fiCh6">Sortir le rapport</span></button></li>
+      </ol>
+    </div>
+    <div class="wrap sheet">
       <!-- The paper sheet lies on the real screen; each strip sits exactly over its row. -->
       <div class="rollcall" id="rollcall">
         <div class="desknote" hidden>
@@ -115,35 +144,9 @@
         </div>
       </div>
       <div class="words">
-        <h2>Attendance</h2>
-        <p class="claim" data-t="atClaim">L’appel, sans faire tourner de feuille.</p>
-        <p data-t="atText">On ouvre la séance, puis on coche la liste ou on scanne la carte QR de l’étudiant. Fin de semestre : qui a manqué, combien de fois, dans quel groupe ? La réponse est déjà là.</p>
-        <ul>
-          <li data-t="at1">Formations, matières, groupes et salles organisés sur le téléphone</li>
-          <li data-t="at2">Rapports à exporter en CSV, PDF ou Excel</li>
-          <li data-t="at3">Offre Premium facultative, réservée aux enseignants</li>
-        </ul>
-        <dl>
-          <div><dt data-t="dtOn">Appareil</dt><dd>Android</dd></div>
-          <div><dt data-t="dtLang">Langues</dt><dd data-t="atLang">français, anglais, arabe</dd></div>
-        </dl>
-        <p class="actions"><a class="button light" href="mailto:devhelper.support@gmail.com?subject=Attendance" data-t="atAsk">Demander l’application</a></p>
+        <h3 data-t="fiTitle">À vous de faire l’appel</h3>
+        <p data-t="fiText">Sous chaque bande de papier se trouve le vrai écran de l’application.</p>
       </div>
-    </div>
-    <div class="wrap film" id="attendance-film">
-      <figure>
-        <video controls playsinline preload="none" poster="assets/img/att-film.webp" width="720" height="1280" data-video="attendance/film" aria-label="Attendance en vidéo"><source src="attendance/film-fr.mp4" type="video/mp4"></video>
-        <button type="button" class="play" aria-label="Attendance" hidden></button>
-      </figure>
-      <div><h3 data-t="fiTitle">La dernière feuille de présence</h3><p data-t="fiText">Elle fait une dernière fois le tour de la salle. Puis un trait s’en échappe et prend sa place, du premier nom coché au rapport final. 45 secondes en musique, avec les vrais écrans et des étudiants fictifs.</p><p><a href="attendance/?lang=ar" lang="ar" dir="rtl">شاهد النسخة العربية</a></p></div>
-      <ol class="chapters" hidden>
-        <li><button type="button" data-at="5.5"><time>0:05</time> <span data-t="fiCh1">Ouvrir la séance</span></button></li>
-        <li><button type="button" data-at="9.9"><time>0:10</time> <span data-t="fiCh2">Faire l’appel</span></button></li>
-        <li><button type="button" data-at="15.9"><time>0:16</time> <span data-t="fiCh3">Scanner la carte</span></button></li>
-        <li><button type="button" data-at="20.7"><time>0:21</time> <span data-t="fiCh4">Voir venir les absences</span></button></li>
-        <li><button type="button" data-at="25"><time>0:25</time> <span data-t="fiCh5">Lire le taux</span></button></li>
-        <li><button type="button" data-at="29.6"><time>0:30</time> <span data-t="fiCh6">Sortir le rapport</span></button></li>
-      </ol>
     </div>
     <div class="wrap moments">
       <figure><img src="assets/img/att-aujourdhui.webp" width="1180" height="1120" alt="Écran Aujourd’hui : la séance en cours, sa salle et le bouton Continuer l’appel" loading="lazy"><figcaption><b data-t="mo1t">Devant la porte</b> <span data-t="mo1">La séance du jour est déjà en haut, avec la salle et le groupe.</span></figcaption></figure>
