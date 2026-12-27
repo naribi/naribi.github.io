@@ -64,7 +64,7 @@
     tuCh1: "Start a session", tuCh2: "Follow on a phone", tuCh3: "Mark who came", tuCh4: "Read the statistics", tuCh5: "Approve a tutor", tuCh6: "Manage by faculty",
   };
   let lang = 'fr';
-  const local = (src) => src.replace(/((?:rs|att)-[a-z]+)(-en)?\.webp/, `$1${lang === 'en' ? '-en' : ''}.webp`);
+  const local = (src) => src.replace(/((?:rs|att|tel)-[a-z]+)(-en)?\.webp/, `$1${lang === 'en' ? '-en' : ''}.webp`);
   const texts = [...document.querySelectorAll('[data-t]')];
   const FR = Object.fromEntries(texts.map((e) => [e.dataset.t, e.textContent]));
   const buttons = [...document.querySelectorAll('[data-lang]')];
@@ -73,8 +73,8 @@
   const PICKS = [
     ['rs-simplexe.webp', 640, 1386, 'Rational Simplex', '#rational-simplex'],
     ['att-registre.webp', 1179, 2556, 'Attendance', '#attendance'],
-    ['cpc-ordre-du-jour.webp', 1280, 720, 'CPC Cloud', '#cpc'],
-    ['tutorat-seance.webp', 1280, 720, 'Tutorat', '#tutorat'],
+    ['tel-cpc.webp', 640, 1386, 'CPC Cloud', '#cpc'],
+    ['tel-tutorat.webp', 640, 1386, 'Tutorat', '#tutorat'],
   ];
   const picks = [...document.querySelectorAll('[data-pick]')];
   const screen = document.getElementById('screen');
@@ -257,7 +257,7 @@
 
   const show = (next) => {
     lang = next;
-    for (const i of document.querySelectorAll('img[src*="/rs-"], img[src*="/att-"]')) i.src = local(i.getAttribute('src'));
+    for (const i of document.querySelectorAll('img[src*="/rs-"], img[src*="/att-"], img[src*="/tel-"]')) i.src = local(i.getAttribute('src'));
     document.documentElement.lang = lang;
     for (const e of texts) e.textContent = (lang === 'en' && EN[e.dataset.t]) || FR[e.dataset.t];
     for (const b of buttons) b.setAttribute('aria-pressed', b.dataset.lang === lang);
