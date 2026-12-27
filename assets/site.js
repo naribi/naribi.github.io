@@ -59,6 +59,8 @@
     job: "Artificial intelligence systems developer",
     coTitle: "Does your sentence start with “barmajly…”?",
     coText: "Write me the rest. Mobile and web apps, artificial intelligence, security, remote sensing: let us see together what would really help.",
+    cpCh1: "Prepare the meeting", cpCh2: "Write the minutes", cpCh3: "Record absences", cpCh4: "Approve and sign", cpCh5: "Export to Word", cpCh6: "Follow each programme",
+    tuCh1: "Start a session", tuCh2: "Follow on a phone", tuCh3: "Mark who came", tuCh4: "Read the statistics", tuCh5: "Approve a tutor", tuCh6: "Manage by faculty",
   };
   let lang = 'fr';
   const local = (src) => src.replace(/((?:rs|att)-[a-z]+)(-en)?\.webp/, `$1${lang === 'en' ? '-en' : ''}.webp`);
@@ -225,6 +227,31 @@
     film.controls = false;
     b.addEventListener('click', () => film.play());
     film.addEventListener('play', () => { film.controls = true; b.hidden = true; });
+  }
+
+  // Chapters: a touch jumps to that moment, and the dot follows the film.
+  for (const list of document.querySelectorAll('.chapters')) {
+    const film = list.parentElement.querySelector('video');
+    const steps = [...list.querySelectorAll('button')];
+    const at = steps.map((b) => Number(b.dataset.at));
+    const mark = () => {
+      const now = film.currentTime;
+      steps.forEach((b, i) => {
+        const end = at[i + 1] ?? film.duration;
+        b.style.setProperty('--p', Math.min(1, Math.max(0, (now - at[i]) / (end - at[i]))) || 0);
+        b.toggleAttribute('aria-current', now >= at[i] && (now < end || i === steps.length - 1));
+      });
+    };
+    const follow = () => { mark(); if (!film.paused) requestAnimationFrame(follow); };
+    film.addEventListener('play', follow);
+    film.addEventListener('seeked', mark);
+    steps.forEach((b, i) => b.addEventListener('click', () => {
+      const go = () => { film.currentTime = at[i]; };
+      if (film.readyState) go(); else film.addEventListener('loadedmetadata', go, { once: true });
+      film.play();
+      film.scrollIntoView({ block: 'nearest', behavior: calm.matches ? 'auto' : 'smooth' });
+    }));
+    list.hidden = false;
   }
 
   const show = (next) => {
