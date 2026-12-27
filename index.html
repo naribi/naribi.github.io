@@ -83,7 +83,7 @@
       </div>
       <div class="phones three">
         <img src="assets/img/rs-espace.webp" width="560" height="1212" alt="Le simplexe suivi sur le polyèdre : chaque pivot parcourt une arête" loading="lazy">
-        <video controls muted playsinline preload="none" poster="assets/img/rs-simplexe.webp" width="640" height="1138" data-video="rational-simplex" aria-label="Rational Simplex en 30 secondes"><source src="assets/video/rational-simplex-fr.mp4" type="video/mp4"></video>
+        <video controls muted playsinline preload="none" poster="assets/img/rs-simplexe.webp" width="640" height="1138" data-video="assets/video/rational-simplex" aria-label="Rational Simplex en 30 secondes"><source src="assets/video/rational-simplex-fr.mp4" type="video/mp4"></video>
         <img src="assets/img/rs-affectation.webp" width="640" height="1386" alt="Méthode hongroise : zéros encadrés et zéros barrés" loading="lazy">
       </div>
     </div>
@@ -131,8 +131,19 @@
       </div>
     </div>
     <div class="wrap film" id="attendance-film">
-      <video controls muted playsinline preload="none" poster="assets/img/att-film.webp" width="720" height="1280" data-video="attendance-film" aria-label="Attendance en vidéo"><source src="assets/video/attendance-film-fr.mp4" type="video/mp4"></video>
-      <div><h3 data-t="fiTitle">L’essentiel en 25 secondes</h3><p data-t="fiText">De la feuille qui circule au rapport exporté : les vrais écrans de l’application, avec des étudiants fictifs. Sans son.</p></div>
+      <figure>
+        <video controls playsinline preload="none" poster="assets/img/att-film.webp" width="720" height="1280" data-video="attendance/film" aria-label="Attendance en vidéo"><source src="attendance/film-fr.mp4" type="video/mp4"></video>
+        <button type="button" class="play" aria-label="Attendance" hidden></button>
+      </figure>
+      <div><h3 data-t="fiTitle">Une signature devient un logo, en 45 secondes</h3><p data-t="fiText">La dernière signature quitte la feuille de présence. Sa ligne traverse les vrais écrans de l’application, puis dessine l’empreinte du logo. Étudiants fictifs, avec musique.</p><p><a href="attendance/?lang=ar" lang="ar" dir="rtl">شاهد النسخة العربية</a></p></div>
+      <ol class="chapters" hidden>
+        <li><button type="button" data-at="5.5"><time>0:05</time> <span data-t="fiCh1">Ouvrir la séance</span></button></li>
+        <li><button type="button" data-at="9.9"><time>0:10</time> <span data-t="fiCh2">Faire l’appel</span></button></li>
+        <li><button type="button" data-at="15.9"><time>0:16</time> <span data-t="fiCh3">Scanner la carte</span></button></li>
+        <li><button type="button" data-at="20.7"><time>0:21</time> <span data-t="fiCh4">Voir venir les absences</span></button></li>
+        <li><button type="button" data-at="25"><time>0:25</time> <span data-t="fiCh5">Lire le taux</span></button></li>
+        <li><button type="button" data-at="29.6"><time>0:30</time> <span data-t="fiCh6">Sortir le rapport</span></button></li>
+      </ol>
     </div>
     <div class="wrap moments">
       <figure><img src="assets/img/att-aujourdhui.webp" width="1180" height="1120" alt="Écran Aujourd’hui : la séance en cours, sa salle et le bouton Continuer l’appel" loading="lazy"><figcaption><b data-t="mo1t">Devant la porte</b> <span data-t="mo1">La séance du jour est déjà en haut, avec la salle et le groupe.</span></figcaption></figure>

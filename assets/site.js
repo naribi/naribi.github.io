@@ -21,7 +21,8 @@
     mo1t: 'At the classroom door', mo1: 'Today’s session is already at the top, with its room and group.',
     mo2t: 'During roll call', mo2: 'A student is close to the absence limit: it says so under the name, in time to talk about it.',
     mo3t: 'Before the exam board', mo3: 'The group’s rate is already worked out, with total attendance and absences.',
-    fiTitle: 'The essentials in 25 seconds', fiText: 'From the sheet going round to the exported report: the real screens of the app, with fictional students. No sound.',
+    fiTitle: 'A signature becomes a logo, in 45 seconds', fiText: 'The last signature leaves the attendance sheet. Its line runs through the real screens of the app, then draws the fingerprint of the logo. Fictional students, with music.',
+    fiCh1: 'Open the class', fiCh2: 'Take the roll', fiCh3: 'Scan the card', fiCh4: 'See absences coming', fiCh5: 'Read the rate', fiCh6: 'Export the report',
     atLang: 'French, English, Arabic', atAsk: 'Request the app',
     cpClaim: 'Teaching committees, from the invitation to the signed minutes.',
     cpText: "No more hunting for the right version of the minutes in your inbox. Invite, write and approve in one place, then export the Word document with the university letterhead.",
@@ -263,7 +264,7 @@
     say();
     for (const v of document.querySelectorAll('[data-video]')) {
       if (v.closest('[hidden]')) continue;
-      const src = `assets/video/${v.dataset.video}-${lang}.mp4`;
+      const src = `${v.dataset.video}-${lang}.mp4`;
       const source = v.querySelector('source');
       v.poster = local(v.getAttribute('poster'));
       if (source.getAttribute('src') !== src) { source.setAttribute('src', src); v.load(); }
